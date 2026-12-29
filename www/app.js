@@ -2784,9 +2784,8 @@ function telaProgresso(m) {
   const hoje = Object.values(E.lidos).filter((t) => ehHoje(t)).length;
   const semana = Object.values(E.lidos).filter((t) => Date.now() - t < 7 * 864e5).length;
   const caixa = (ic, num, rot, cor) => el('div', { class: 'caixa-prog', style: cor ? `--cor:${cor}` : null }, el('span', { class: 'caixa-ic', texto: ic }), el('b', { class: 'conta', texto: num }), el('span', { texto: rot }));
-  add(m, el('div', { class: 'segmentos' }, ...[['leitura', '📖 Leitura'], ['decorar', '🧠 Decorar'], ['tempo', '⏱️ Tempo']].map(([id, nome]) =>
+  add(m, el('div', { class: 'segmentos' }, ...[['leitura', '📖 Leitura'], ['tempo', '⏱️ Tempo']].map(([id, nome]) =>
     el('button', { class: progSecao === id ? 'ativa' : '', onclick: () => { progSecao = id; render(0); } }, nome))));
-  if (progSecao === 'decorar') return progDecorar(m);
   if (progSecao === 'tempo') { add(m, cartaoTempo(), nativo ? cartaoYoutubeResumo() : null); return; }
   add(m, cartaoPlanos(), cartaoPlanoHoje(),
     el('div', { class: 'prog-hero' },
@@ -4463,6 +4462,31 @@ function cartaoDecorar(info, k, botoes, extra) {
     el('div', { class: 'verso-ref', texto: info.nome }),
     el('div', { class: 'acoes-marca' }, ...botoes(k)));
 }
+let decSecao = 'hoje';
+// teste do aviso agora (mostra o verso por cima de outros apps)
+async function testarAvisoDecorar() {
+  if (!Decorar) { aviso('Disponível no app instalado no celular'); return; }
+  await sincronizarDecorar();
+  try {
+    const r = await Decorar.permissao();
+    if (!r.sobre) { await Decorar.pedirPermissao(); aviso('Dê a permissão e toque de novo'); return; }
+    await Decorar.mostrarAgora();
+  } catch { aviso('Não deu para mostrar o aviso'); }
+}
+function cartaoLembretesDecorar() {
+  const c = decCfg();
+  return el('div', { class: 'cartao' }, el('h3', { texto: '🔔 Lembretes do Decorar' }),
+    el('p', { class: 'suave', texto: 'O verso aparece por cima de outros apps, sem som, nos horários abaixo. Precisa da permissão "Exibir sobre outros apps".' }),
+    el('p', { class: 'suave pequeno', texto: `Horários: ${(HORAS_DECORAR[c.vezes] || HORAS_DECORAR[3]).join(' · ')}${c.diasEntre === 2 ? ' (a cada 2 dias)' : ''}` }),
+    el('button', { class: 'btn largo', onclick: testarAvisoDecorar }, '🔔 Testar o aviso agora'),
+    el('button', { class: 'btn largo fantasma', onclick: () => pedirSobreDecorar() }, '🔓 Dar a permissão de aparecer por cima'));
+}
+// bloquinho nos Ajustes que leva para as configurações do Decorar
+function cartaoBloquinhoDecorar() {
+  return el('div', { class: 'cartao' }, el('h3', { texto: '🧠 Decorar versos' }),
+    el('p', { class: 'suave pequeno', texto: 'Versos por vez, horários, revisão, aviso e papel de parede ficam na própria aba Decorar versos.' }),
+    el('button', { class: 'btn pequeno', onclick: () => { decSecao = 'ajustes'; irAba('dia'); } }, 'Abrir configurações do Decorar'));
+}
 async function telaDia(m) {
   aplicarRespostasDecorar(); sincronizarDecorar();
   const d = decEst(), cfg = decCfg(), hoje = hojeStr();
@@ -4471,6 +4495,11 @@ async function telaDia(m) {
   const revisaoHoje = Object.entries(d.itens).filter(([, x]) => x.dec && x.prox <= hoje).map(([k]) => k);
   add(m, el('div', { class: 'cabeca-tela' }, el('div', { class: 'cabeca-icone', texto: '🧠' }), el('div', {}, el('h2', { texto: 'Decorar versos' }),
     el('div', { class: 'suave', texto: `${cfg.por} verso(s) por vez · ${cfg.vezes} vez(es) por dia` }))));
+  add(m, el('div', { class: 'segmentos' }, ...[['hoje', '☀️ Hoje'], ['progresso', '📊 Progresso'], ['ajustes', '⚙️ Ajustes'], ['lembretes', '🔔 Lembretes']].map(([id, nome]) =>
+    el('button', { class: decSecao === id ? 'ativa' : '', onclick: () => { decSecao = id; render(0); } }, nome))));
+  if (decSecao === 'progresso') { progDecorar(m); return; }
+  if (decSecao === 'ajustes') { add(m, cartaoDecorarAjustes()); return; }
+  if (decSecao === 'lembretes') { add(m, cartaoLembretesDecorar()); return; }
   add(m, el('div', { class: 'faixa-resumo' },
     el('div', { class: 'resumo-n' }, el('b', { texto: String(emDecoracao) }), el('span', { texto: 'decorando' })),
     el('div', { class: 'resumo-n' }, el('b', { texto: String(decorados) }), el('span', { texto: 'já decorados' })),
@@ -4495,8 +4524,6 @@ async function telaDia(m) {
     add(m, el('div', { class: 'opcoes' }, ...itens.slice(0, 60).map(([k]) => el('span', { class: 'tema-chip leve', texto: nomeK(k, true) }))));
     if (dica && !itens.length) add(m, el('p', { class: 'suave pequeno', texto: dica }));
   };
-  lista('Decorando agora', ([, x]) => !x.dec, 'Os versos aparecem aqui quando você começar a decorar.');
-  lista('Já decorados', ([, x]) => x.dec, 'Quando você marcar um verso como decorado, ele aparece aqui.');
 }
 
 // ---------- LEMBRETE DENTRO DO APP ----------
@@ -4533,9 +4560,9 @@ function telaAjustes(m) {
   });
   const letra = el('input', { type: 'range', min: 15, max: 28, value: cfg.letra, style: 'width:140px' });
   letra.addEventListener('input', () => { cfg.letra = +letra.value; aplicarVisual(); salvar(); });
-  add(m, el('div', { class: 'indice-ajustes' }, ...[['🧩 Funções', '#ajFuncoes'], ['🧠 Decorar', '#ajDecorar'], ['📖 Leitura', '#ajLer'], ['🔔 Lembretes', '#ajLemb'], ['💾 Backup', '#ajBackup']].map(([n, sel]) => el('button', { class: 'chip-mus', onclick: () => $(sel)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, n))),
+  add(m, el('div', { class: 'indice-ajustes' }, ...[['🧩 Funções', '#ajFuncoes'], ['📖 Leitura', '#ajLer'], ['🔔 Lembretes', '#ajLemb'], ['💾 Backup', '#ajBackup']].map(([n, sel]) => el('button', { class: 'chip-mus', onclick: () => $(sel)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, n))),
     cartaoFuncoes(),
-    cartaoDecorarAjustes(),
+    cartaoBloquinhoDecorar(),
     el('div', { class: 'cartao', id: 'ajLer' }, el('h3', { texto: 'Como você quer ler' }), el('p', { class: 'suave pequeno', texto: 'Muda só a aparência do texto da Bíblia. Não muda o que você leu.' }),
       el('div', { class: 'ajuste col' }, el('span', { texto: 'Estilo do texto' }), escolhas(cfg.estilo, [['secoes', 'Por seções (caixas)'], ['paragrafos', 'Parágrafos'], ['linhas', 'Um verso por linha'], ['corrido', 'Texto corrido']], (v) => (cfg.estilo = v))),
       el('div', { class: 'ajuste col' }, el('span', { texto: 'Espaçamento' }), escolhas(cfg.espaco, [['normal', 'Normal'], ['amplo', 'Amplo (mais fácil)']], (v) => (cfg.espaco = v))),
