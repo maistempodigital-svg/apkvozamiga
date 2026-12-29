@@ -1,0 +1,10 @@
+node_modules/
+android/app/build/
+android/build/
+android/.gradle/
+*.jks
+*.keystore
+keystore.properties
+.env*
+local.properties
+.claude/settings.local.json

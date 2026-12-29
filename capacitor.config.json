@@ -1,0 +1,7 @@
+{
+  "appId": "com.agkvendas.biblia",
+  "appName": "Bíblia Estudo",
+  "webDir": "www",
+  "android": { "backgroundColor": "#14110d", "allowMixedContent": false },
+  "plugins": { "LocalNotifications": { "iconColor": "#c8963e" } }
+}

@@ -1,0 +1,560 @@
+0|A criação
+1|O primeiro dia
+2|O segundo dia
+3|O terceiro dia
+4|O quarto dia
+5|O quinto dia
+6|O sexto dia
+7|O sétimo dia
+8|O homem e a mulher no jardim
+9|O engano da serpente
+10|Deus chama Adão e Eva
+11|O destino da serpente
+12|O castigo da humanidade
+13|A expulsão do paraíso
+14|Caim e Abel
+15|Os descendentes de Caim
+16|Sete e Enos
+17|Os descendentes de Adão
+18|Deus leva Enoque
+19|De Matusalém a Noé
+20|A corrupção na terra
+21|Noé encontra graça diante de Deus
+22|A preparação da arca
+23|O grande dilúvio
+24|A arca para sobre o Ararate
+25|Noé solta um corvo e uma pomba
+26|A saída da arca
+27|Noé edifica um altar
+28|A aliança do arco-íris
+29|A vergonha de Noé e a maldição de Canaã
+30|A bênção de Sem e a morte de Noé
+31|A tábua das nações
+32|Os descendentes de Jafé
+33|Os descendentes de Cam
+34|Os descendentes de Sem
+35|A torre de Babel
+36|De Sem a Abrão
+37|Os descendentes de Terá
+38|O chamado de Abrão
+39|Abrão e Sarai no Egito
+40|Abrão e Ló se separam
+41|Ló vai para Sodoma
+42|Deus renova a promessa a Abrão
+43|A guerra dos reis
+44|Abrão resgata Ló
+45|Melquisedeque abençoa Abrão
+46|A aliança de Deus com Abrão
+47|Deus confirma a sua promessa
+48|Agar e Ismael
+49|Abraão, pai de muitas nações
+50|A aliança da circuncisão
+51|Os três visitantes
+52|Sara ri da promessa
+53|Abraão intercede por Sodoma
+54|Ló recebe os anjos
+55|Ló foge para Zoar
+56|A destruição de Sodoma e Gomorra
+57|Ló e suas filhas
+58|Abraão, Sara e Abimeleque
+59|O nascimento de Isaque
+60|Sara se volta contra Agar
+61|A aliança em Berseba
+62|O sacrifício de Isaque
+63|O Senhor providencia o sacrifício
+64|Os filhos de Naor
+65|Morte e sepultamento de Sara
+66|Uma esposa para Isaque
+67|Rebeca é escolhida
+68|Isaque se casa com Rebeca
+69|Abraão e Quetura
+70|A morte de Abraão
+71|Os descendentes de Ismael
+72|Jacó e Esaú
+73|Esaú vende o direito de primogenitura
+74|A promessa de Deus a Isaque
+75|Isaque engana Abimeleque
+76|A prosperidade de Isaque
+77|A aliança de Isaque com Abimeleque
+78|As esposas de Esaú
+79|Isaque abençoa Jacó
+80|A esperança perdida de Esaú
+81|A partida de Jacó
+82|Esaú se casa com Maalate
+83|A escada de Jacó
+84|A pedra de Betel
+85|Jacó encontra Raquel
+86|Jacó se casa com Lia e Raquel
+87|Rúben, Simeão, Levi e Judá
+88|Dã e Naftali
+89|Gade e Aser
+90|Issacar, Zebulom e Diná
+91|José
+92|Jacó prospera
+93|Jacó foge de Labão
+94|Labão persegue Jacó
+95|A aliança de Jacó com Labão
+96|Jacó se prepara para encontrar Esaú
+97|Jacó luta com Deus
+98|Jacó encontra Esaú
+99|Jacó se estabelece em Siquém
+100|A violência contra Diná
+101|A vingança dos irmãos de Diná
+102|Jacó volta a Betel
+103|Nasce Benjamim, morre Raquel
+104|Os filhos de Jacó
+105|A morte de Isaque
+106|Os descendentes de Esaú
+107|Os descendentes de Seir
+108|Os reis de Edom
+109|Os sonhos de José
+110|José é vendido para o Egito
+111|Jacó chora por José
+112|Judá e Tamar
+113|O nascimento de Perez e Zera
+114|José e a mulher de Potifar
+115|José é preso injustamente
+116|O copeiro e o padeiro
+117|Os sonhos do faraó
+118|José interpreta os sonhos do faraó
+119|José governa o Egito
+120|Os sete anos de fartura
+121|Começa a fome
+122|Os irmãos de José vão ao Egito
+123|Os irmãos de José voltam a Canaã
+124|A volta ao Egito com Benjamim
+125|José recebe os irmãos
+126|Benjamim e o copo de prata
+127|Judá suplica por Benjamim
+128|José se revela aos irmãos
+129|José manda buscar o pai
+130|O faraó convida Jacó para o Egito
+131|Jacó revive
+132|A viagem de Jacó ao Egito
+133|Os que foram para o Egito
+134|Os filhos de Lia
+135|Os filhos de Zilpa
+136|Os filhos de Raquel
+137|Os filhos de Bila
+138|Jacó chega ao Egito
+139|Jacó se estabelece em Gósen
+140|A fome continua
+141|Os israelitas prosperam em Gósen
+142|Jacó abençoa Efraim e Manassés
+143|Jacó abençoa seus filhos
+144|A morte de Jacó
+145|Luto e sepultamento de Jacó
+146|José consola os irmãos
+147|A morte de José
+148|Os israelitas se multiplicam no Egito
+149|A opressão de um novo rei
+150|Nascimento e adoção de Moisés
+151|Moisés é rejeitado e foge
+152|Deus ouve o clamor dos israelitas
+153|Moisés e a sarça ardente
+154|A vara de Moisés
+155|A mão de Moisés
+156|Arão é designado
+157|Moisés parte para o Egito
+158|O povo crê em Moisés e Arão
+159|A primeira recusa do faraó
+160|Tijolos e palha
+161|O clamor dos israelitas
+162|Deus promete libertação
+163|Genealogia de Moisés e Arão
+164|Deus dá ordens a Moisés e Arão
+165|A vara de Arão
+166|A primeira praga: sangue
+167|A segunda praga: rãs
+168|A terceira praga: piolhos
+169|A quarta praga: moscas
+170|A quinta praga: peste nos animais
+171|A sexta praga: úlceras
+172|A sétima praga: granizo
+173|A oitava praga: gafanhotos
+174|A nona praga: trevas
+175|Anúncio da praga sobre os primogênitos
+176|A primeira Páscoa
+177|A festa dos pães sem fermento
+178|A décima praga: morte dos primogênitos
+179|Começa o êxodo
+180|Instruções para a Páscoa
+181|A consagração dos primogênitos
+182|As colunas de nuvem e de fogo
+183|O faraó persegue os israelitas
+184|A abertura do mar Vermelho
+185|O cântico junto ao mar
+186|As águas de Mara
+187|Maná e codornizes do céu
+188|A guarda do sábado
+189|O vaso de maná
+190|Água da rocha
+191|A vitória sobre os amalequitas
+192|A visita de Jetro
+193|O conselho de Jetro a Moisés
+194|Israel no monte Sinai
+195|O Senhor desce ao Sinai
+196|Os Dez Mandamentos
+197|Moisés tranquiliza o povo
+198|A idolatria é proibida
+199|Servos hebreus
+200|Leis sobre ferimentos
+201|Leis sobre propriedade
+202|Leis de responsabilidade social
+203|Justiça e misericórdia
+204|Leis do sábado
+205|As três festas de peregrinação
+206|O anjo de Deus vai à frente
+207|A aliança é confirmada
+208|Moisés no monte
+209|Ofertas para o tabernáculo
+210|A arca da aliança
+211|O propiciatório
+212|A mesa dos pães da proposição
+213|O candelabro
+214|As dez cortinas do tabernáculo
+215|As onze cortinas de pelo de cabra
+216|As tábuas e as bases
+217|O véu
+218|A cortina da entrada
+219|O altar de bronze
+220|O pátio
+221|O azeite para as lâmpadas
+222|As vestes dos sacerdotes
+223|O éfode
+224|O peitoral
+225|Outras vestes sacerdotais
+226|A consagração dos sacerdotes
+227|A ordem dos sacrifícios
+228|O alimento dos sacerdotes
+229|As ofertas diárias
+230|Deus habitará no meio do povo
+231|O altar do incenso
+232|A oferta do censo
+233|A pia de bronze
+234|O óleo da unção
+235|O incenso
+236|Bezalel e Aoliabe
+237|O sinal do sábado
+238|Moisés recebe as tábuas
+239|O bezerro de ouro
+240|A ordem de partir do Sinai
+241|A tenda do encontro
+242|A promessa da presença de Deus
+243|Novas tábuas de pedra
+244|O Senhor renova a aliança
+245|O sábado
+246|Os artesãos habilidosos
+247|O povo traz ofertas
+248|O povo traz mais do que o necessário
+249|A construção da arca
+250|O inventário dos materiais
+251|Moisés aprova a obra
+252|O tabernáculo é levantado
+253|A nuvem e a glória
+254|Leis sobre os holocaustos
+255|Leis sobre as ofertas de cereais
+256|Leis sobre as ofertas de paz
+257|Leis sobre as ofertas pelo pecado
+258|Pecados que exigem oferta pelo pecado
+259|Leis sobre as ofertas pela culpa
+260|Pecados que exigem oferta pela culpa
+261|O holocausto
+262|A oferta de cereais
+263|A oferta pelo pecado
+264|A oferta pela culpa
+265|A oferta de paz
+266|Gordura e sangue proibidos
+267|A porção dos sacerdotes
+268|Moisés consagra Arão e seus filhos
+269|A oferta pelo pecado dos sacerdotes
+270|O holocausto dos sacerdotes
+271|O carneiro da consagração
+272|As primeiras ofertas de Arão
+273|O pecado de Nadabe e Abiú
+274|Restrições para os sacerdotes
+275|Animais puros e impuros
+276|A purificação depois do parto
+277|Leis sobre doenças de pele
+278|Leis sobre o mofo
+279|A purificação das doenças de pele
+280|Sinais de contaminação na casa
+281|A purificação da casa
+282|A impureza do homem
+283|A purificação do homem
+284|A impureza da mulher
+285|A purificação da mulher
+286|O Dia da Expiação
+287|O lugar do sacrifício
+288|Proibido comer sangue
+289|Relações sexuais proibidas
+290|Mandamentos de santidade
+291|Ame o seu próximo
+292|Guardem os meus estatutos
+293|Castigos pela desobediência
+294|Castigos pela imoralidade sexual
+295|Distinguir o puro do impuro
+296|A santidade exigida dos sacerdotes
+297|Restrições para quem tem defeito
+298|Restrições para os impuros
+299|Ofertas aceitáveis
+300|Festas e sábados
+301|A Páscoa e a festa dos pães sem fermento
+302|A festa das primícias
+303|A festa das semanas
+304|A festa das trombetas
+305|A festa dos tabernáculos
+306|Os pães da proposição
+307|O castigo da blasfêmia
+308|Olho por olho
+309|O sétimo ano
+310|O ano do jubileu
+311|A devolução da propriedade
+312|A bênção da obediência
+313|A lei do resgate
+314|O resgate do pobre
+315|O resgate dos escravos
+316|O resgate dos servos
+317|Mais bênçãos da obediência
+318|Deus se lembra dos que se arrependem
+319|Regras sobre avaliações
+320|Instruções sobre os dízimos
+321|O primeiro recenseamento de Israel
+322|Os líderes das tribos
+323|O número de cada tribo
+324|Os levitas são dispensados
+325|A disposição dos acampamentos
+326|Os filhos de Arão
+327|As funções dos levitas
+328|A contagem dos levitas
+329|Os gersonitas
+330|Os coatitas
+331|Os meraritas
+332|Moisés e Arão
+333|O resgate dos primogênitos
+334|As funções dos coatitas
+335|As funções dos gersonitas
+336|As funções dos meraritas
+337|A contagem dos clãs levitas
+338|A purificação do acampamento
+339|A restituição por ofensas
+340|A prova do adultério
+341|O voto do nazireu
+342|A bênção de Arão
+343|As ofertas da dedicação
+344|A purificação dos levitas
+345|A aposentadoria dos levitas
+346|A segunda Páscoa
+347|A nuvem sobre o tabernáculo
+348|As duas trombetas de prata
+349|Do Sinai a Parã
+350|As queixas do povo
+351|A queixa de Moisés
+352|Setenta anciãos recebem o Espírito
+353|As codornizes e a praga
+354|A queixa de Miriã e Arão
+355|Os espias exploram Canaã
+356|O relatório dos espias
+357|A rebelião de Israel
+358|Moisés intercede por Israel
+359|Perdão e juízo de Deus
+360|A praga sobre os dez espias
+361|A derrota em Horma
+362|Leis sobre as ofertas
+363|Ofertas por pecados não intencionais
+364|O homem que violou o sábado
+365|A lei das franjas
+366|A rebelião de Corá
+367|Moisés separa o povo
+368|A terra engole Corá
+369|Os incensários reservados para uso sagrado
+370|Murmuração e praga
+371|A vara de Arão floresce
+372|Funções dos sacerdotes e levitas
+373|Ofertas para sacerdotes e levitas
+374|A novilha vermelha
+375|A purificação do impuro
+376|Edom nega a passagem
+377|A morte de Arão
+378|A vitória sobre Arade
+379|A serpente de bronze
+380|A viagem até Moabe
+381|A vitória sobre Seom
+382|A vitória sobre Ogue
+383|Balaque chama Balaão
+384|O anjo e a jumenta de Balaão
+385|A primeira profecia de Balaão
+386|A segunda profecia de Balaão
+387|A terceira profecia de Balaão
+388|Balaque despede Balaão
+389|A quarta profecia de Balaão
+390|As três últimas profecias de Balaão
+391|Moabe seduz Israel
+392|O zelo de Fineias
+393|O segundo recenseamento de Israel
+394|A tribo de Rúben
+395|A tribo de Simeão
+396|A tribo de Gade
+397|A tribo de Judá
+398|A tribo de Issacar
+399|A tribo de Zebulom
+400|A tribo de Manassés
+401|A tribo de Efraim
+402|A tribo de Benjamim
+403|A tribo de Dã
+404|A tribo de Aser
+405|A tribo de Naftali
+406|Herança por sorteio
+407|A contagem dos levitas
+408|Só Calebe e Josué restam
+409|As filhas de Zelofeade
+410|Moisés pede um sucessor
+411|Josué sucederá Moisés
+412|As ofertas do sábado
+413|As ofertas mensais
+414|Leis sobre votos
+415|A vingança contra Midiã
+416|A divisão dos despojos
+417|A oferta voluntária
+418|As tribos a leste do Jordão
+419|As quarenta e duas etapas da viagem de Israel
+420|Instruções para ocupar Canaã
+421|As fronteiras de Canaã
+422|Líderes para dividir a terra
+423|Quarenta e oito cidades para os levitas
+424|Seis cidades de refúgio
+425|As filhas de Zelofeade se casam
+426|A ordem de partir de Horebe
+427|Moisés nomeia líderes
+428|Doze espias são enviados
+429|O castigo de Israel
+430|Peregrinação no deserto
+431|A divisão da terra a leste do Jordão
+432|Moisés é impedido de atravessar o Jordão
+433|Um chamado à obediência
+434|Aviso contra a idolatria
+435|Só o Senhor é Deus
+436|Cidades de refúgio
+437|Introdução à Lei
+438|A aliança no Horebe
+439|Moisés intercede pelo povo
+440|O maior mandamento
+441|Ensine os seus filhos
+442|Expulsem as nações
+443|As promessas de Deus
+444|Lembre-se do Senhor seu Deus
+445|Certeza de vitória
+446|Um chamado à obediência
+447|Obediência e disciplina
+448|As grandes bênçãos de Deus
+449|Lembrem as palavras de Deus
+450|Uma bênção e uma maldição
+451|Um só lugar de adoração
+452|Os idólatras devem morrer
+453|As cidades idólatras devem ser destruídas
+454|A entrega dos dízimos
+455|Generosidade ao emprestar e dar
+456|Os primogênitos dos animais
+457|Juízes e justiça
+458|Formas de culto proibidas
+459|Sacrifícios detestáveis
+460|Eliminem o idólatra
+461|Os tribunais
+462|Orientações para um rei
+463|O sustento dos sacerdotes e levitas
+464|A feitiçaria é proibida
+465|Um profeta como Moisés
+466|O testemunho de duas ou três testemunhas
+467|Leis de guerra
+468|Expiação por um assassinato sem solução
+469|Casamento com uma prisioneira
+470|O direito do primogênito
+471|O filho rebelde
+472|Maldito o que for pendurado no madeiro
+473|Leis diversas
+474|Violações do casamento
+475|Excluídos da congregação
+476|Impureza no acampamento
+477|Leis diversas
+478|Leis sobre casamento e divórcio
+479|Outras leis
+480|Justiça e misericórdia
+481|Viuvez e casamento
+482|Pesos e medidas justos
+483|Castigo para os amalequitas
+484|Oferta das primícias e dos dízimos
+485|Obedeçam aos mandamentos do Senhor
+486|O altar no monte Ebal
+487|Maldições proclamadas do Ebal
+488|As bênçãos da obediência
+489|As maldições da desobediência
+490|A aliança em Moabe
+491|A promessa de restauração
+492|A escolha entre a vida e a morte
+493|A leitura da Lei
+494|Deus comissiona Josué
+495|A Lei é colocada junto à arca
+496|Moisés começa o seu cântico
+497|O cântico de Moisés
+498|A morte de Moisés é anunciada
+499|Moisés abençoa as doze tribos
+500|A morte de Moisés
+501|Deus instrui Josué
+502|Josué assume o comando
+503|Raabe recebe os espias
+504|A promessa a Raabe
+505|A travessia do Jordão
+506|Doze pedras do Jordão
+507|O acampamento em Gilgal
+508|Circuncisão e Páscoa em Gilgal
+509|O comandante do exército do Senhor
+510|Os muros de Jericó
+511|A derrota em Ai
+512|O pecado de Acã
+513|A conquista de Ai
+514|Josué renova a aliança
+515|O engano dos gibeonitas
+516|O dia em que o sol parou
+517|A vitória em Maquedá
+518|A conquista das cidades do sul
+519|A conquista das cidades do norte
+520|Josué toma toda a terra
+521|Os reis vencidos a leste do Jordão
+522|Os reis vencidos a oeste do Jordão
+523|Terras ainda não conquistadas
+524|A herança a leste do Jordão
+525|A herança de Rúben
+526|A herança de Gade
+527|A herança de Manassés a leste
+528|A divisão da terra a oeste do Jordão
+529|Calebe pede Hebrom
+530|A herança de Judá
+531|A porção e a conquista de Calebe
+532|As cidades de Judá
+533|A herança de Efraim
+534|A herança de Manassés a oeste
+535|A divisão do restante
+536|A herança de Benjamim
+537|A herança de Simeão
+538|A herança de Zebulom
+539|A herança de Issacar
+540|A herança de Aser
+541|A herança de Naftali
+542|A herança de Dã
+543|A herança de Josué
+544|As tribos do leste voltam para casa
+545|O altar do testemunho
+546|As instruções de Josué aos líderes
+547|Josué relembra a história de Israel
+548|Escolham a quem vão servir
+549|Morte e sepultamento de Josué
+550|A conquista de Canaã continua
+551|A tomada de Jerusalém e Hebrom
+552|A conquista fica incompleta
+553|Israel é repreendido em Boquim
+554|A infidelidade de Israel
+555|Deus levanta juízes
+556|Nações deixadas para provar Israel
+557|Otniel
+558|Eúde
+559|Sangar

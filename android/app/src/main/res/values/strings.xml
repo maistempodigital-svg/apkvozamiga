@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Bíblia Estudo</string>
+    <string name="title_activity_main">Bíblia Estudo</string>
+    <string name="package_name">com.agkvendas.biblia</string>
+    <string name="custom_url_scheme">com.agkvendas.biblia</string>
+    <string name="widget_desc">Progresso do plano, meta de hoje e verso do dia</string>
+</resources>

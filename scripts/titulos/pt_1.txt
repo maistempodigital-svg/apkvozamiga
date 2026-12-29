@@ -1,0 +1,560 @@
+560|Débora e Baraque
+561|Jael mata Sísera
+562|O cântico de Débora e Baraque
+563|Midiã oprime Israel
+564|O chamado de Gideão
+565|Gideão destrói o altar de Baal
+566|O sinal da lã
+567|O exército de trezentos de Gideão
+568|A espada de Gideão
+569|Gideão vence Midiã
+570|Gideão vence Zeba e Zalmuna
+571|O éfode de Gideão
+572|Quarenta anos de paz
+573|A morte de Gideão
+574|A conspiração de Abimeleque
+575|A parábola de Jotão
+576|Gaal conspira com os siquemitas
+577|A queda de Siquém
+578|O castigo de Abimeleque
+579|Tola
+580|Jair
+581|Opressão dos filisteus e amonitas
+582|Jefté liberta Israel
+583|O voto trágico de Jefté
+584|Jefté vence Efraim
+585|Ibsã, Elom e Abdom
+586|O nascimento de Sansão
+587|O casamento de Sansão
+588|O enigma de Sansão
+589|A vingança de Sansão
+590|Sansão escapa de Gaza
+591|Sansão e Dalila
+592|Dalila descobre o segredo
+593|A vingança e a morte de Sansão
+594|A idolatria de Mica
+595|Os danitas se estabelecem em Laís
+596|Os danitas levam os ídolos de Mica
+597|O crime dos benjamitas
+598|A decisão da assembleia
+599|Guerra civil contra Benjamim
+600|Esposas para os benjamitas
+601|Noemi fica viúva
+602|A lealdade de Rute a Noemi
+603|A volta para Belém
+604|Boaz conhece Rute
+605|A promessa de resgate a Rute
+606|Boaz resgata Rute
+607|Boaz se casa com Rute
+608|A linhagem de Davi
+609|Elcana e suas esposas
+610|Ana ora por um filho
+611|O nascimento de Samuel
+612|A oração de gratidão de Ana
+613|Os filhos perversos de Eli
+614|Profecia contra a casa de Eli
+615|O Senhor chama Samuel
+616|Samuel conta a visão
+617|Os filisteus tomam a arca
+618|A morte de Eli
+619|A arca castiga os filisteus
+620|A arca volta para Israel
+621|Samuel vence os filisteus
+622|Israel pede um rei
+623|O aviso de Samuel
+624|Deus atende o pedido
+625|Saul é escolhido rei
+626|Samuel unge Saul
+627|Cumprem-se os sinais de Samuel
+628|Saul é proclamado rei
+629|Saul vence os amonitas
+630|Saul é confirmado rei
+631|O discurso de despedida de Samuel
+632|Guerra com os filisteus
+633|O sacrifício ilegal de Saul
+634|Israel sem armas
+635|A vitória de Jônatas sobre os filisteus
+636|Jônatas come o mel
+637|O povo salva Jônatas
+638|As vitórias de Saul
+639|A desobediência de Saul
+640|Samuel repreende Saul
+641|A confissão de Saul
+642|Samuel unge Davi
+643|Davi serve a Saul
+644|O desafio de Golias
+645|Davi aceita o desafio
+646|Davi mata Golias
+647|A amizade de Jônatas e Davi
+648|Saul tem inveja de Davi
+649|Davi se casa com Mical
+650|Saul tenta matar Davi
+651|Jônatas ajuda Davi
+652|Jônatas e Davi renovam a aliança
+653|Saul tenta matar Jônatas
+654|Davi come os pães consagrados
+655|Davi foge para Gate
+656|Davi foge para Adulão e Mispá
+657|Saul mata os sacerdotes de Nobe
+658|Davi livra Queila
+659|Saul persegue Davi
+660|Davi poupa Saul
+661|O juramento de Davi a Saul
+662|A morte de Samuel
+663|Davi, Nabal e Abigail
+664|Abigail intercede por Nabal
+665|Davi se casa com Abigail
+666|Davi poupa Saul outra vez
+667|Davi repreende Abner
+668|Saul reconhece o seu pecado
+669|Davi entre os filisteus
+670|Os filisteus se reúnem contra Israel
+671|Saul e a médium de En-Dor
+672|Os filisteus rejeitam Davi
+673|Os amalequitas atacam Ziclague
+674|Davi destrói os amalequitas
+675|A divisão dos despojos
+676|A derrota e a morte de Saul
+677|Os filisteus tomam as cidades
+678|A homenagem de Jabes-Gileade a Saul
+679|Davi recebe a notícia da morte de Saul
+680|O lamento de Davi por Saul e Jônatas
+681|Davi é ungido rei de Judá
+682|Is-Bosete é feito rei de Israel
+683|A batalha de Gibeom
+684|A casa de Davi se fortalece
+685|Abner se une a Davi
+686|Joabe assassina Abner
+687|Davi chora por Abner
+688|O assassinato de Is-Bosete
+689|A execução de Recabe e Baaná
+690|Davi é ungido rei de todo Israel
+691|Davi conquista Jerusalém
+692|A família de Davi cresce
+693|Duas vitórias sobre os filisteus
+694|Davi busca a arca
+695|Uzá toca na arca
+696|A arca é levada a Jerusalém
+697|O desprezo de Mical por Davi
+698|A aliança de Deus com Davi
+699|A oração de gratidão de Davi
+700|As vitórias de Davi
+701|Os oficiais de Davi
+702|Davi e Mefibosete
+703|Os mensageiros de Davi são humilhados
+704|Davi vence Amom e Arã
+705|Davi e Bate-Seba
+706|Davi planeja a morte de Urias
+707|Davi se casa com Bate-Seba
+708|Natã repreende Davi
+709|A perda e o arrependimento de Davi
+710|O nascimento de Salomão
+711|A tomada de Rabá
+712|Amnom e Tamar
+713|A vingança de Absalão contra Amnom
+714|Absalão foge para Gesur
+715|Absalão volta a Jerusalém
+716|Absalão se reconcilia com Davi
+717|A conspiração de Absalão
+718|Davi foge de Jerusalém
+719|Davi chora no monte das Oliveiras
+720|Davi e Ziba
+721|Simei amaldiçoa Davi
+722|Os conselhos de Aitofel e Husai
+723|Husai contradiz o conselho de Aitofel
+724|O aviso de Husai salva Davi
+725|A morte de Absalão
+726|Davi chora por Absalão
+727|Joabe repreende Davi
+728|Davi volta a ser rei
+729|Simei é perdoado
+730|Mefibosete se explica
+731|A bondade de Davi para com Barzilai
+732|Disputa por causa do rei
+733|A rebelião de Seba
+734|Davi faz justiça aos gibeonitas
+735|Quatro batalhas contra os filisteus
+736|O cântico de libertação de Davi
+737|As últimas palavras de Davi
+738|Os valentes de Davi
+739|O recenseamento militar de Davi
+740|O castigo pelo pecado de Davi
+741|Uma praga sobre Israel
+742|Davi edifica um altar
+743|Abisague cuida de Davi
+744|Adonias usurpa o reino
+745|Natã e Bate-Seba diante de Davi
+746|Davi renova o juramento a Bate-Seba
+747|Salomão é ungido rei
+748|Adonias sabe que Salomão é rei
+749|As instruções de Davi a Salomão
+750|O reinado e a morte de Davi
+751|A execução de Adonias
+752|A execução de Joabe
+753|A execução de Simei
+754|Salomão pede sabedoria
+755|Salomão julga com sabedoria
+756|Os príncipes de Salomão
+757|Os doze oficiais de Salomão
+758|A prosperidade de Salomão
+759|A sabedoria de Salomão
+760|Preparativos para o templo
+761|A resposta de Hirão a Salomão
+762|Os trabalhadores de Salomão
+763|Começa a construção do templo
+764|As câmaras
+765|A promessa de Deus a Salomão
+766|O interior do templo
+767|Os querubins
+768|As portas
+769|O palácio de Salomão
+770|As colunas e os capitéis
+771|O mar de fundição
+772|As dez bases de bronze
+773|As dez pias de bronze
+774|Conclusão das obras de bronze
+775|Conclusão dos utensílios de ouro
+776|A arca entra no templo
+777|Salomão bendiz o Senhor
+778|A oração de dedicação de Salomão
+779|A bênção de Salomão
+780|Os sacrifícios de dedicação
+781|A resposta do Senhor a Salomão
+782|Outras realizações de Salomão
+783|A rainha de Sabá
+784|Riqueza e esplendor de Salomão
+785|As esposas estrangeiras de Salomão
+786|A ira de Deus contra Salomão
+787|A volta de Hadade
+788|A hostilidade de Rezom
+789|A rebelião de Jeroboão
+790|A morte de Salomão
+791|A rebelião contra Roboão
+792|O reino dividido
+793|A profecia de Semaías
+794|A idolatria de Jeroboão
+795|A mão de Jeroboão seca
+796|O velho profeta e o homem de Deus
+797|A profecia de Aías contra Jeroboão
+798|Nadabe sucede Jeroboão
+799|Roboão reina em Judá
+800|Sisaque ataca Jerusalém
+801|Abias reina em Judá
+802|Asa reina em Judá
+803|Guerra entre Asa e Baasa
+804|Josafá sucede Asa
+805|Nadabe reina em Israel
+806|Baasa reina em Israel
+807|A profecia de Jeú contra Baasa
+808|Elá reina em Israel
+809|Zinri reina em Israel
+810|Onri reina em Israel
+811|Acabe reina em Israel e se casa com Jezabel
+812|Os corvos alimentam Elias
+813|A viúva de Sarepta
+814|Elias ressuscita o filho da viúva
+815|A mensagem de Elias a Acabe
+816|Elias no monte Carmelo
+817|A oração de Elias
+818|O Senhor manda chuva
+819|Elias foge de Jezabel
+820|O Senhor fala com Elias no Horebe
+821|O chamado de Eliseu
+822|Ben-Hadade ataca Samaria
+823|Acabe vence Ben-Hadade
+824|Nova guerra com Ben-Hadade
+825|Acabe poupa Ben-Hadade
+826|Um profeta repreende Acabe
+827|A vinha de Nabote
+828|O plano de Jezabel
+829|Elias condena Acabe e Jezabel
+830|O arrependimento de Acabe
+831|Acabe e os falsos profetas
+832|Micaías profetiza contra Acabe
+833|A derrota e a morte de Acabe
+834|Josafá reina em Judá
+835|Acazias reina em Israel
+836|Elias condena Acazias
+837|Jorão sucede Acazias
+838|Elias é levado ao céu
+839|Eliseu sucede Elias
+840|Eliseu cura as águas de Jericó
+841|Eliseu é zombado
+842|A rebelião de Moabe
+843|O azeite da viúva
+844|A mulher sunamita
+845|Eliseu ressuscita o filho da sunamita
+846|Eliseu purifica o guisado envenenado
+847|Cem homens são alimentados
+848|Naamã é curado da lepra
+849|A ganância e a lepra de Geazi
+850|O machado flutua
+851|Eliseu captura os arameus cegos
+852|O cerco e a fome em Samaria
+853|Eliseu profetiza fartura
+854|Os sírios fogem
+855|Cumpre-se a profecia de Eliseu
+856|A terra da sunamita é devolvida
+857|Hazael mata Ben-Hadade
+858|Jorão reina em Judá
+859|Edom e Libna se rebelam
+860|Acazias reina em Judá
+861|Jeú é ungido rei de Israel
+862|Jeú mata Jorão e Acazias
+863|A morte violenta de Jezabel
+864|Os setenta filhos de Acabe são mortos
+865|Jeú mata os sacerdotes de Baal
+866|Jeú repete os pecados de Jeroboão
+867|Jeoacaz sucede Jeú em Israel
+868|Atalia e Joás
+869|Joás é ungido rei de Judá
+870|A morte de Atalia
+871|Joiada restaura o culto ao Senhor
+872|Joás repara o templo
+873|A morte de Joás
+874|Jeoacaz reina em Israel
+875|Jeoás reina em Israel
+876|A última profecia de Eliseu
+877|Amazias reina em Judá
+878|Jeoás vence Amazias
+879|Jeroboão II sucede Jeoás em Israel
+880|A morte de Amazias
+881|Azarias sucede Amazias em Judá
+882|Jeroboão II reina em Israel
+883|Azarias reina em Judá
+884|Zacarias reina em Israel
+885|Salum reina em Israel
+886|Menaém reina em Israel
+887|Pecaías reina em Israel
+888|Peca reina em Israel
+889|Jotão reina em Judá
+890|Acaz reina em Judá
+891|A idolatria de Acaz
+892|Oseias, o último rei de Israel
+893|Israel é levado cativo para a Assíria
+894|Samaria é repovoada
+895|Ezequias destrói a idolatria em Judá
+896|Senaqueribe invade Judá
+897|Senaqueribe ameaça Jerusalém
+898|Isaías anuncia livramento
+899|A carta blasfema de Senaqueribe
+900|A oração de Ezequias
+901|Profecia da queda de Senaqueribe
+902|Jerusalém é livrada dos assírios
+903|Doença e cura de Ezequias
+904|Ezequias mostra os seus tesouros
+905|Manassés sucede Ezequias
+906|Manassés reina em Judá
+907|A idolatria de Manassés é condenada
+908|Amom reina em Judá
+909|Josias reina em Judá
+910|Recursos para reparar o templo
+911|Hilquias encontra o livro da Lei
+912|A profecia de Hulda
+913|Josias renova a aliança
+914|Josias destrói a idolatria
+915|Josias restaura a Páscoa
+916|A morte de Josias
+917|Jeoacaz sucede Josias
+918|Jeoaquim reina em Judá
+919|A Babilônia domina Jeoaquim
+920|Joaquim reina em Judá
+921|O cativeiro de Jerusalém
+922|Zedequias reina em Judá
+923|Nabucodonosor cerca Jerusalém
+924|O templo é destruído
+925|Cativos levados para a Babilônia
+926|Gedalias governa Judá
+927|O assassinato de Gedalias
+928|Joaquim é libertado da prisão
+929|De Adão a Abraão
+930|Os descendentes de Abraão
+931|Os filhos de Israel
+932|Os descendentes de Davi
+933|Os descendentes de Salomão
+934|A linhagem real depois do exílio
+935|Os descendentes de Judá
+936|A oração de Jabez
+937|Mais descendentes de Judá
+938|Os descendentes de Simeão
+939|Os descendentes de Rúben
+940|Os descendentes de Gade
+941|A meia tribo de Manassés
+942|Os descendentes de Levi
+943|Os músicos do templo
+944|Os descendentes de Arão
+945|Territórios dos levitas
+946|Os descendentes de Issacar
+947|Os descendentes de Benjamim
+948|Os descendentes de Naftali
+949|Os descendentes de Manassés
+950|Os descendentes de Efraim
+951|Os descendentes de Aser
+952|De Benjamim a Saul
+953|A família de Saul
+954|Os moradores de Jerusalém
+955|Os descendentes de Saul
+956|Os valentes se unem a Davi em Ziclague
+957|O exército de Davi cresce em Hebrom
+958|Preparativos para levar a arca
+959|Sacerdotes e levitas carregam a arca
+960|A arca é levada a Jerusalém
+961|Uma tenda para a arca
+962|O salmo de gratidão de Davi
+963|Cantai ao Senhor, toda a terra
+964|O culto diante da arca
+965|Batalhas contra os filisteus
+966|Salomão é escolhido para construir o templo
+967|Os turnos dos levitas
+968|Novas funções dos levitas
+969|Os vinte e quatro turnos dos sacerdotes
+970|Os demais levitas
+971|Os vinte e quatro turnos dos músicos
+972|Os turnos dos porteiros
+973|Tesoureiros, oficiais e juízes
+974|Doze comandantes para doze meses
+975|Os líderes das doze tribos
+976|Os administradores de Davi
+977|Os conselheiros
+978|Davi dá a missão a Salomão
+979|O projeto do templo
+980|Ofertas para o templo
+981|A oração de louvor de Davi
+982|As riquezas de Salomão
+983|O véu e as colunas
+984|O altar de bronze e o mar de fundição
+985|As dez pias, candelabros e mesas
+986|Os pátios
+987|Fogo do céu
+988|Roboão fortifica Judá
+989|Jeroboão rejeita os sacerdotes e levitas
+990|A família de Roboão
+991|O reinado e a morte de Roboão
+992|Abias reina em Judá
+993|Guerra civil contra Jeroboão
+994|A profecia de Azarias
+995|As reformas de Asa
+996|A mensagem de Hanani a Asa
+997|Morte e sepultamento de Asa
+998|Josafá se alia a Acabe
+999|Jeú repreende Josafá
+1000|As reformas de Josafá
+1001|Guerra contra Josafá
+1002|A oração de Josafá
+1003|A profecia de Jaaziel
+1004|Os inimigos destroem uns aos outros
+1005|A volta com alegria
+1006|Resumo do reinado de Josafá
+1007|A frota de Josafá naufraga
+1008|A carta de Elias a Jorão
+1009|Doença e morte de Jorão
+1010|Jeú mata os príncipes de Judá
+1011|Morte e sepultamento de Joiada
+1012|A maldade de Joás
+1013|As vitórias de Amazias
+1014|Amazias é repreendido pela idolatria
+1015|Uzias reina em Judá
+1016|Arã vence Judá
+1017|Ezequias purifica o templo
+1018|Ezequias restaura o culto no templo
+1019|Ezequias convoca a Páscoa
+1020|Ezequias celebra a Páscoa
+1021|A destruição dos ídolos
+1022|Contribuições para o culto
+1023|Ezequias organiza os sacerdotes
+1024|A morte de Ezequias
+1025|Arrependimento e restauração de Manassés
+1026|Josias repara o templo
+1027|Lamentos por Josias
+1028|A queda de Jerusalém
+1029|O decreto de Ciro
+1030|Ciro devolve os utensílios sagrados
+1031|A lista dos que voltaram do exílio
+1032|As ofertas dos exilados
+1033|Os sacrifícios são restaurados
+1034|Começa a reconstrução do templo
+1035|Os inimigos atrapalham a obra
+1036|Oposição sob Xerxes e Artaxerxes
+1037|O decreto de Artaxerxes
+1038|A reconstrução do templo recomeça
+1039|A carta de Tatenai a Dario
+1040|O decreto de Dario
+1041|O templo é concluído
+1042|A dedicação do templo
+1043|Os exilados celebram a Páscoa
+1044|Esdras chega a Jerusalém
+1045|A carta de Artaxerxes a Esdras
+1046|Esdras bendiz a Deus
+1047|Os exilados que voltaram com Esdras
+1048|Esdras chama os levitas
+1049|Jejum pedindo proteção
+1050|Sacerdotes guardam as ofertas
+1051|A chegada a Jerusalém
+1052|Casamentos com os povos vizinhos
+1053|A oração de confissão de Esdras
+1054|O incentivo de Secanias
+1055|O povo confessa o seu pecado
+1056|Os culpados de casamentos mistos
+1057|A oração de Neemias
+1058|Neemias é enviado a Jerusalém
+1059|Neemias inspeciona os muros
+1060|Os construtores dos muros
+1061|A obra é ridicularizada
+1062|O desânimo é vencido
+1063|Neemias defende os oprimidos
+1064|A generosidade de Neemias
+1065|A conspiração de Sambalate
+1066|O muro é concluído
+1067|A segurança da cidade
+1068|Esdras lê a Lei
+1069|O povo confessa os seus pecados
+1070|Os que assinaram a aliança
+1071|Os compromissos da aliança
+1072|Os novos moradores de Jerusalém
+1073|Moradores fora de Jerusalém
+1074|Os sacerdotes e levitas que voltaram
+1075|A dedicação do muro
+1076|O sustento do culto no templo
+1077|Os estrangeiros são separados
+1078|O templo é purificado
+1079|Os dízimos são restaurados
+1080|O sábado é restaurado
+1081|Casamentos mistos são proibidos
+1082|O banquete do rei Xerxes
+1083|A recusa da rainha Vasti
+1084|A rainha Vasti é deposta
+1085|A busca de uma nova rainha
+1086|Ester encontra favor
+1087|Ester se torna rainha
+1088|Mardoqueu descobre uma conspiração
+1089|O plano de Hamã contra os judeus
+1090|Mardoqueu pede ajuda a Ester
+1091|Ester se apresenta ao rei
+1092|O plano de Hamã contra Mardoqueu
+1093|Mardoqueu é honrado
+1094|Ester suplica pelo seu povo
+1095|Hamã é enforcado
+1096|Ester intercede pelos judeus
+1097|O decreto de Xerxes
+1098|Os judeus vencem os inimigos
+1099|Os filhos de Hamã são enforcados
+1100|É instituída a festa de Purim
+1101|Homenagem a Xerxes e Mardoqueu
+1102|O caráter e a riqueza de Jó
+1103|O primeiro ataque de Satanás
+1104|Jó perde os filhos e os bens
+1105|Jó perde a saúde
+1106|Os três amigos de Jó
+1107|Jó lamenta ter nascido
+1108|Elifaz: os inocentes prosperam
+1109|Elifaz continua: Deus abençoa quem o busca
+1110|Jó responde: minha queixa é justa
+1111|Jó continua: a vida parece inútil
+1112|Bildade: Jó deve se arrepender
+1113|Jó: como posso discutir com Deus?
+1114|A súplica de Jó a Deus
+1115|Zofar repreende Jó
+1116|Jó apresenta a sua causa
+1117|Jó prepara a sua defesa
+1118|Jó lamenta o fim definitivo da morte
+1119|Elifaz: Jó não teme a Deus

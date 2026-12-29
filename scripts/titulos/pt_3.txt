@@ -1,0 +1,480 @@
+1700|A mensagem do vigia
+1701|A notícia da queda de Jerusalém
+1702|Profecia contra os pastores de Israel
+1703|O bom pastor
+1704|A aliança de paz
+1705|Profecia contra o monte Seir
+1706|Profecia aos montes de Israel
+1707|Um coração novo e um espírito novo
+1708|O vale dos ossos secos
+1709|Uma só nação com um só rei
+1710|Profecia contra Gogue
+1711|A destruição dos exércitos de Gogue
+1712|Israel será restaurado
+1713|O homem com a vara de medir
+1714|A porta oriental
+1715|O pátio externo
+1716|A porta do norte
+1717|A porta do sul
+1718|As portas do pátio interno
+1719|Oito mesas para os sacrifícios
+1720|Salas para o serviço
+1721|O pátio interno
+1722|O interior do templo
+1723|O exterior do templo
+1724|As estruturas internas
+1725|Salas para os sacerdotes
+1726|As medidas externas
+1727|A glória do Senhor volta ao templo
+1728|O altar dos sacrifícios
+1729|A porta oriental reservada ao príncipe
+1730|Repreensão aos levitas
+1731|As funções dos sacerdotes
+1732|A consagração da terra
+1733|A porção do príncipe
+1734|Balanças justas
+1735|Ofertas e festas
+1736|As ofertas do príncipe
+1737|As cozinhas do templo
+1738|As águas que saem do templo
+1739|As fronteiras da terra
+1740|As porções das tribos
+1741|As porções dos sacerdotes e levitas
+1742|A porção comum
+1743|A porção do príncipe
+1744|As porções das demais tribos
+1745|As portas e as medidas da cidade
+1746|Daniel é levado para a Babilônia
+1747|A fidelidade de Daniel
+1748|A sabedoria de Daniel
+1749|O sonho perturbador de Nabucodonosor
+1750|O sonho é revelado a Daniel
+1751|Daniel interpreta o sonho
+1752|Nabucodonosor promove Daniel
+1753|A estátua de ouro de Nabucodonosor
+1754|Sadraque, Mesaque e Abede-Nego são acusados
+1755|A fornalha ardente
+1756|Nabucodonosor reconhece o reino de Deus
+1757|O sonho da grande árvore
+1758|Daniel interpreta o segundo sonho
+1759|O segundo sonho se cumpre
+1760|Nabucodonosor é restaurado
+1761|O banquete de Belsazar
+1762|A escrita na parede
+1763|Daniel interpreta a escrita
+1764|A conspiração contra Daniel
+1765|Daniel na cova dos leões
+1766|Dario honra a Deus
+1767|A visão dos quatro animais
+1768|A visão do Ancião de Dias
+1769|A visão do Filho do Homem
+1770|As visões são interpretadas
+1771|A visão do carneiro e do bode
+1772|Gabriel explica a visão de Daniel
+1773|A oração de Daniel pelo seu povo
+1774|A profecia das setenta semanas
+1775|A visão de Daniel junto ao Tigre
+1776|Os reis do sul e do norte
+1777|O rei que se exalta
+1778|O tempo do fim
+1779|A esposa e os filhos de Oseias
+1780|O adultério de Israel é repreendido
+1781|A misericórdia de Deus por Israel
+1782|Oseias resgata a esposa
+1783|A acusação de Deus contra o seu povo
+1784|Juízo sobre Israel e Judá
+1785|A falta de arrependimento de Israel e Judá
+1786|A iniquidade de Efraim
+1787|Israel colherá tempestade
+1788|O castigo de Israel
+1789|A paga pelo pecado de Israel
+1790|Do Egito chamei o meu filho
+1791|O amor de Deus por Israel
+1792|Repreensão a Efraim, Judá e Jacó
+1793|A ira de Deus contra Israel
+1794|Morte e ressurreição
+1795|Juízo sobre Samaria
+1796|Uma promessa da bênção de Deus
+1797|A invasão de gafanhotos
+1798|Um chamado ao luto
+1799|O exército de gafanhotos
+1800|Voltem de todo o coração
+1801|A restauração prometida
+1802|Derramarei o meu Espírito
+1803|O Senhor julga as nações
+1804|Bênçãos para o povo de Deus
+1805|Juízo sobre os vizinhos de Israel
+1806|Juízo sobre Moabe, Judá e Israel
+1807|Testemunhas contra Israel
+1808|O castigo não traz arrependimento
+1809|Lamento contra Israel
+1810|Ai do Israel rebelde
+1811|Ai dos que vivem tranquilos em Sião
+1812|O orgulho de Israel
+1813|Os gafanhotos, o fogo e o prumo
+1814|Amazias acusa Amós
+1815|O cesto de frutas de verão
+1816|A destruição de Israel
+1817|A destruição de Edom
+1818|O livramento de Israel
+1819|Jonas foge do Senhor
+1820|A grande tempestade
+1821|Jonas é lançado ao mar
+1822|A oração de Jonas
+1823|Os ninivitas se arrependem
+1824|A raiva de Jonas pela compaixão do Senhor
+1825|Choro e lamento
+1826|Ai dos opressores
+1827|O remanescente de Israel
+1828|Líderes e profetas condenados
+1829|A restauração de Sião
+1830|Um governante de Belém
+1831|O remanescente de Jacó
+1832|A acusação contra Israel
+1833|O castigo de Israel
+1834|A grande miséria de Israel
+1835|Confissão e consolo de Israel
+1836|A compaixão de Deus por Israel
+1837|Sentença contra Nínive
+1838|A queda de Nínive
+1839|Juízo sobre Nínive
+1840|A primeira queixa de Habacuque
+1841|A resposta do Senhor
+1842|A segunda queixa de Habacuque
+1843|O Senhor responde de novo
+1844|Ai dos caldeus
+1845|A oração de Habacuque
+1846|Habacuque se alegra
+1847|Sofonias anuncia juízo sobre Judá
+1848|O Dia do Senhor
+1849|Juízo sobre Moabe e Amom
+1850|Juízo sobre a Etiópia e a Assíria
+1851|A purificação das nações
+1852|Um remanescente fiel
+1853|A restauração de Israel
+1854|Um chamado para reconstruir o templo
+1855|O povo obedece
+1856|A glória futura da casa de Deus
+1857|Bênçãos para um povo impuro
+1858|Zorobabel, o anel de selar do Senhor
+1859|A visão dos cavalos
+1860|A visão dos chifres e dos ferreiros
+1861|A visão do cordel de medir
+1862|A redenção de Sião
+1863|A visão de Josué, o sumo sacerdote
+1864|A visão do candelabro e das oliveiras
+1865|A visão do rolo voador
+1866|A visão da mulher no cesto
+1867|A visão dos quatro carros
+1868|A coroa e o templo
+1869|Um chamado à justiça e à misericórdia
+1870|A restauração de Jerusalém
+1871|Sentença contra os inimigos de Israel
+1872|O Rei que vem a Sião
+1873|O Senhor salvará o seu povo
+1874|Judá e Israel serão restaurados
+1875|O rebanho destinado à matança
+1876|Trinta moedas de prata
+1877|O livramento futuro de Jerusalém
+1878|O lamento por aquele a quem traspassaram
+1879|O fim da idolatria
+1880|Ferido o pastor, dispersas as ovelhas
+1881|Os destruidores de Jerusalém são destruídos
+1882|Todas as nações adorarão o Rei
+1883|O amor do Senhor por Israel
+1884|As ofertas impuras
+1885|Aviso aos sacerdotes
+1886|A infidelidade de Judá
+1887|Enviarei o meu mensageiro
+1888|Roubar a Deus
+1889|O livro de memórias
+1890|A genealogia de Jesus
+1891|O nascimento de Jesus
+1892|A visita dos magos
+1893|A fuga para o Egito
+1894|Choro e grande lamento
+1895|A volta para Nazaré
+1896|A missão de João Batista
+1897|O batismo de Jesus
+1898|A tentação de Jesus
+1899|Jesus começa o seu ministério
+1900|Os primeiros discípulos
+1901|Jesus cura as multidões
+1902|O Sermão do Monte
+1903|As bem-aventuranças
+1904|Sal e luz
+1905|O cumprimento da Lei
+1906|Ira e reconciliação
+1907|O adultério
+1908|O divórcio
+1909|Juramentos e votos
+1910|Amem os seus inimigos
+1911|A ajuda aos necessitados
+1912|A oração do Pai Nosso
+1913|O jejum verdadeiro
+1914|Tesouros no céu
+1915|A lâmpada do corpo
+1916|Não andem ansiosos
+1917|Julgar os outros
+1918|Peçam, busquem, batam
+1919|A porta estreita
+1920|A árvore e o seu fruto
+1921|A casa sobre a rocha
+1922|A autoridade de Jesus
+1923|O pedido do leproso
+1924|A fé do centurião
+1925|Jesus cura na casa de Pedro
+1926|O preço de seguir Jesus
+1927|Jesus acalma a tempestade
+1928|Os demônios e os porcos
+1929|Jesus cura um paralítico
+1930|Jesus chama Mateus
+1931|Perguntas sobre o jejum
+1932|Os remendos e os odres
+1933|O toque que cura
+1934|Jesus cura cegos e um mudo
+1935|O Senhor da colheita
+1936|Os doze apóstolos
+1937|A missão dos Doze
+1938|Ovelhas no meio de lobos
+1939|Temam somente a Deus
+1940|Confessar a Cristo
+1941|Não paz, mas espada
+1942|A recompensa do serviço
+1943|A pergunta de João
+1944|Jesus fala de João
+1945|Ai das cidades que não se arrependem
+1946|Descanso para os cansados
+1947|O Senhor do sábado
+1948|Jesus cura no sábado
+1949|O Servo escolhido de Deus
+1950|Uma casa dividida
+1951|O pecado imperdoável
+1952|Frutos bons e maus
+1953|O sinal de Jonas
+1954|O espírito impuro volta
+1955|A mãe e os irmãos de Jesus
+1956|A parábola do semeador
+1957|Por que Jesus fala em parábolas
+1958|A parábola do semeador explicada
+1959|A parábola do joio
+1960|A parábola do grão de mostarda
+1961|A parábola do fermento
+1962|A parábola do joio explicada
+1963|As parábolas do tesouro e da pérola
+1964|A parábola da rede
+1965|Jesus é rejeitado em Nazaré
+1966|A morte de João Batista
+1967|A multiplicação para cinco mil
+1968|Jesus anda sobre as águas
+1969|Jesus cura em Genesaré
+1970|A tradição dos anciãos
+1971|O que contamina o homem
+1972|A fé da mulher cananeia
+1973|A multiplicação para quatro mil
+1974|Pedem um sinal
+1975|O fermento dos fariseus e saduceus
+1976|Pedro confessa que Jesus é o Cristo
+1977|Jesus anuncia a sua morte
+1978|Tome a sua cruz
+1979|A transfiguração
+1980|O menino endemoninhado
+1981|O poder da fé
+1982|Jesus anuncia a sua morte pela segunda vez
+1983|O imposto do templo
+1984|O maior no reino
+1985|Tentações e ofensas
+1986|A parábola da ovelha perdida
+1987|O irmão que peca
+1988|Peçam em meu nome
+1989|O servo que não perdoou
+1990|Ensino sobre o divórcio
+1991|Jesus abençoa as crianças
+1992|O jovem rico
+1993|A parábola dos trabalhadores da vinha
+1994|Jesus anuncia a sua morte pela terceira vez
+1995|O pedido de uma mãe
+1996|Os cegos à beira do caminho
+1997|A entrada triunfal
+1998|Jesus purifica o templo
+1999|A figueira sem fruto
+2000|A autoridade de Jesus é questionada
+2001|A parábola dos dois filhos
+2002|A parábola dos lavradores maus
+2003|A parábola do banquete
+2004|O imposto a César
+2005|Os saduceus e a ressurreição
+2006|De quem o Cristo é filho?
+2007|Ai dos escribas e fariseus
+2008|Lamento sobre Jerusalém
+2009|A destruição do templo e outros sinais
+2010|Testemunho a todas as nações
+2011|A abominação da desolação
+2012|A volta do Filho do Homem
+2013|A lição da figueira
+2014|Estejam preparados a qualquer hora
+2015|A parábola das dez virgens
+2016|A parábola dos talentos
+2017|As ovelhas e os bodes
+2018|O plano para matar Jesus
+2019|Jesus é ungido em Betânia
+2020|Judas aceita trair Jesus
+2021|A preparação da Páscoa
+2022|A última ceia
+2023|Jesus anuncia a negação de Pedro
+2024|Jesus ora no Getsêmani
+2025|A traição de Jesus
+2026|Jesus diante do Sinédrio
+2027|Pedro nega Jesus
+2028|Jesus é entregue a Pilatos
+2029|Judas se enforca
+2030|Jesus diante de Pilatos
+2031|A multidão escolhe Barrabás
+2032|Pilatos lava as mãos
+2033|Os soldados zombam de Jesus
+2034|A crucificação
+2035|A morte de Jesus
+2036|O sepultamento de Jesus
+2037|Os guardas no túmulo
+2038|A ressurreição
+2039|O relato dos guardas
+2040|A grande comissão
+2041|A tentação e a pregação de Jesus
+2042|Jesus expulsa um espírito impuro
+2043|Jesus ora e prega
+2044|Jesus chama Levi
+2045|A lição da lâmpada
+2046|A semente que cresce em segredo
+2047|A fé da mulher estrangeira
+2048|O surdo e gago
+2049|O fermento dos fariseus e de Herodes
+2050|O cego de Betsaida
+2051|O menino com um espírito mau
+2052|O bom sal
+2053|O pedido de Tiago e João
+2054|Jesus cura Bartimeu
+2055|Jesus amaldiçoa a figueira
+2056|A figueira seca
+2057|Cuidado com os escribas
+2058|A oferta da viúva
+2059|Pilatos entrega Jesus
+2060|Jesus aparece a Maria Madalena
+2061|Jesus aparece a dois discípulos
+2062|A ascensão
+2063|Dedicatória a Teófilo
+2064|Gabriel anuncia o nascimento de João
+2065|Gabriel anuncia o nascimento de Jesus
+2066|Maria visita Isabel
+2067|O cântico de Maria
+2068|O nascimento de João Batista
+2069|O cântico de Zacarias
+2070|Os pastores e os anjos
+2071|Jesus é apresentado no templo
+2072|A profecia de Simeão
+2073|A profecia de Ana
+2074|O menino Jesus no templo
+2075|Jesus prega na Judeia
+2076|Ai dos satisfeitos
+2077|Jesus ressuscita o filho de uma viúva
+2078|Uma mulher pecadora unge Jesus
+2079|Mulheres servem a Jesus
+2080|Herodes quer ver Jesus
+2081|Os samaritanos rejeitam Jesus
+2082|Jesus envia os setenta e dois
+2083|A oração de gratidão de Jesus
+2084|A parábola do bom samaritano
+2085|Marta e Maria
+2086|A verdadeira felicidade
+2087|Ai dos fariseus e dos mestres da Lei
+2088|O fermento dos fariseus
+2089|A parábola do rico insensato
+2090|Não paz, mas divisão
+2091|Discernir o tempo presente
+2092|Reconciliar-se com o adversário
+2093|A parábola da figueira estéril
+2094|Jesus cura uma mulher encurvada
+2095|A porta estreita
+2096|Jesus cura um homem hidrópico
+2097|A parábola dos convidados
+2098|A parábola da moeda perdida
+2099|A parábola do filho pródigo
+2100|A parábola do administrador astuto
+2101|A Lei e os Profetas
+2102|O rico e Lázaro
+2103|Os dez leprosos
+2104|A vinda do Reino
+2105|A parábola da viúva persistente
+2106|O fariseu e o publicano
+2107|O jovem rico
+2108|Jesus cura um cego mendigo
+2109|Jesus e Zaqueu
+2110|A parábola das dez minas
+2111|Jesus chora sobre Jerusalém
+2112|A oferta da viúva pobre
+2113|A destruição de Jerusalém
+2114|Vigiem esperando o dia
+2115|Quem é o maior?
+2116|Jesus ora no monte das Oliveiras
+2117|Jesus diante de Herodes
+2118|O caminho de Emaús
+2119|Jesus aparece aos discípulos
+2120|O princípio
+2121|O testemunho de João
+2122|O Verbo se fez carne
+2123|Jesus, o Cordeiro de Deus
+2124|Jesus chama Filipe e Natanael
+2125|O casamento em Caná
+2126|Jesus e Nicodemos
+2127|O testemunho de João sobre Jesus
+2128|Jesus e a mulher samaritana
+2129|Os discípulos voltam e se admiram
+2130|Muitos samaritanos creem
+2131|Jesus cura o filho de um oficial
+2132|O tanque de Betesda
+2133|O Pai e o Filho
+2134|Testemunhos sobre Jesus
+2135|O testemunho das Escrituras
+2136|Jesus, o pão da vida
+2137|Muitos discípulos se afastam
+2138|A confissão de fé de Pedro
+2139|Jesus ensina na festa
+2140|Jesus é o Cristo?
+2141|Água viva
+2142|Divisão por causa de Jesus
+2143|A incredulidade dos líderes judeus
+2144|A mulher apanhada em adultério
+2145|Jesus, a luz do mundo
+2146|A verdade os libertará
+2147|Antes que Abraão existisse, Eu Sou
+2148|Jesus cura o cego de nascença
+2149|Os fariseus investigam a cura
+2150|A cegueira espiritual
+2151|Jesus, o bom pastor
+2152|Jesus na festa da Dedicação
+2153|O testemunho de João é confirmado
+2154|A morte de Lázaro
+2155|Jesus consola Marta e Maria
+2156|Jesus ressuscita Lázaro
+2157|Maria unge Jesus
+2158|O plano para matar Lázaro
+2159|Jesus anuncia a sua morte
+2160|Fé e incredulidade
+2161|Jesus lava os pés dos discípulos
+2162|Jesus anuncia a traição
+2163|Amem uns aos outros
+2164|Na casa de meu Pai há muitas moradas
+2165|O caminho, a verdade e a vida
+2166|Jesus promete o Espírito Santo
+2167|Deixo-lhes a paz
+2168|Jesus, a videira verdadeira
+2169|Não há maior amor
+2170|O ódio do mundo
+2171|A perseguição é anunciada
+2172|A promessa do Espírito Santo
+2173|A tristeza se transformará em alegria
+2174|Oração pelo Filho
+2175|Oração pelos discípulos
+2176|Oração por todos os que creem
+2177|A primeira negação de Pedro
+2178|Jesus diante do sumo sacerdote
+2179|A segunda e a terceira negação de Pedro
