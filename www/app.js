@@ -1940,19 +1940,46 @@ function usarMarcacaoNoSermao(mc) {
 // ---------- FUNÇÕES DO APP (ligar e desligar, separadas por assunto) ----------
 function cartaoDecorarAjustes() {
   const c = decCfg();
-  const troca = (on, fn) => el('button', { class: 'troca' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', onclick: () => { fn(); salvar(); sincronizarDecorar(); render(window.scrollY); } });
-  const escolhasDec = (atual, opcoes, fn) => el('div', { class: 'opcoes' }, ...opcoes.map(([v, nome]) => el('button', { class: atual === v ? 'ativa' : '', onclick: () => { fn(v); salvar(); sincronizarDecorar(); render(window.scrollY); } }, nome)));
-  return el('div', { class: 'cartao', id: 'ajDecorar' }, el('h3', { texto: '🧠 Decorar versos' }),
-    el('p', { class: 'suave', texto: 'Os versos aparecem para você decorar. O padrão já vem pronto: todo dia, 3 vezes por dia, 2 versos por vez.' }),
-    el('div', { class: 'ajuste col' }, el('span', { texto: 'Quantos versos por vez' }), escolhasDec(c.por, [[2, '2'], [3, '3'], [4, '4'], [10, '10']], (v) => (c.por = v))),
-    el('div', { class: 'ajuste col' }, el('span', { texto: 'Vezes por dia' }), escolhasDec(c.vezes, [[1, '1'], [2, '2'], [3, '3'], [4, '4'], [6, '6']], (v) => (c.vezes = v))),
-    el('div', { class: 'ajuste col' }, el('span', { texto: 'Com que frequência' }), escolhasDec(c.diasEntre || 1, [[1, 'Todo dia'], [2, 'A cada 2 dias']], (v) => (c.diasEntre = v))),
-    el('div', { class: 'ajuste col' }, el('span', { texto: 'Revisão depois de decorado' }), escolhasDec(c.revisaoDias, [[15, '15 dias'], [30, '30 dias'], [60, '60 dias'], ['auto', 'Automático (de 7 em 7 dias)']], (v) => (c.revisaoDias = v))),
+  const refazer = () => { salvar(); sincronizarDecorar(); render(window.scrollY); };
+  const troca = (on, fn) => el('button', { class: 'troca' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', onclick: () => { fn(); refazer(); } });
+  const opcoes = (atual, lista, fn) => el('div', { class: 'opcoes' }, ...lista.map(([v, nome]) => el('button', { class: atual === v ? 'ativa' : '', onclick: () => { fn(v); refazer(); } }, nome)));
+  const numero = (valor, min, max, fn) => {
+    const i = el('input', { type: 'number', min: String(min), max: String(max), value: String(valor), class: 'campo-num', 'aria-label': 'Número' });
+    i.addEventListener('change', () => { let v = Math.round(+i.value); if (!(v >= min)) v = min; if (v > max) v = max; fn(v); refazer(); });
+    return i;
+  };
+  const padraoH = HORAS_DECORAR[c.vezes] || HORAS_DECORAR[3];
+  const horaDe = (j) => (c.horas && c.horas[j]) || padraoH[j] || '09:00';
+  const horas = Array.from({ length: c.vezes }, (_, j) => {
+    const i = el('input', { type: 'time', value: horaDe(j), class: 'campo-hora', 'aria-label': `Horário ${j + 1}` });
+    i.addEventListener('change', () => { const arr = Array.from({ length: c.vezes }, (__, q) => horaDe(q)); arr[j] = i.value; c.horas = arr; refazer(); });
+    return i;
+  });
+  const livros = Array.from({ length: 66 }, (_, i) => livro(i + 1));
+  const escolherLivros = c.escopo === 'livros' ? el('div', { class: 'opcoes' }, ...livros.map((L, i) => el('button', { class: (c.livros || []).includes(i + 1) ? 'ativa' : '', onclick: () => { const arr = c.livros || []; c.livros = arr.includes(i + 1) ? arr.filter((x) => x !== i + 1) : [...arr, i + 1]; refazer(); } }, L.abrev))) : null;
+  const capSel = el('select', { class: 'campo-sel', 'aria-label': 'Livro' }, ...livros.map((L, i) => el('option', { value: String(i + 1), selected: (c.capB || 1) === i + 1 ? 'selected' : null }, L.nome)));
+  capSel.addEventListener('change', () => { c.capB = +capSel.value; c.capC = 1; refazer(); });
+  const capNum = numero(c.capC || 1, 1, (livro(c.capB || 1) || { caps: [1] }).caps.length, (v) => (c.capC = v));
+  const umCapitulo = c.escopo === 'capitulo' ? el('div', { class: 'ajuste col' }, el('span', { texto: 'Qual capítulo' }), el('div', { class: 'linha-campos' }, capSel, capNum)) : null;
+  const auto = c.revisaoDias === 'auto';
+  return el('div', { class: 'cartao', id: 'ajDecorar' }, el('h3', { texto: '🧠 Decorar versos: ajustes' }),
+    el('p', { class: 'suave', texto: 'Tudo aqui é seu: você escolhe quantos versos, quantas vezes, em que horários, de que parte da Bíblia e em que ordem.' }),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Quantos versos por vez' }), numero(c.por, 1, 50, (v) => (c.por = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Quantas vezes por dia' }), numero(c.vezes, 1, 12, (v) => (c.vezes = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Horários (um para cada vez)' }), el('div', { class: 'linha-campos' }, ...horas)),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Repetir a cada quantos dias (1 = todo dia)' }), numero(c.diasEntre || 1, 1, 60, (v) => (c.diasEntre = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Ordem dos versos' }), opcoes(c.ordem || 'ordem', [['ordem', 'Em ordem'], ['aleatorio', 'Aleatório']], (v) => (c.ordem = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'De onde vêm os versos' }), opcoes(c.escopo || 'biblia', [['biblia', 'Toda a Bíblia'], ['livros', 'Livros escolhidos'], ['capitulo', 'Um capítulo']], (v) => (c.escopo = v))),
+    escolherLivros,
+    umCapitulo,
+    el('div', { class: 'ajuste' }, el('span', { texto: 'Tudo de uma vez (sem limite por dia)' }), troca(!!c.tudo, () => (c.tudo = !c.tudo))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Revisão depois de decorado' }), el('div', { class: 'linha-campos' },
+      opcoes(auto ? 'auto' : 'dias', [['dias', 'Em dias'], ['auto', 'Automático (7 em 7)']], (v) => (c.revisaoDias = v === 'auto' ? 'auto' : 15)),
+      auto ? null : numero(Number(c.revisaoDias) || 15, 1, 365, (v) => (c.revisaoDias = v)))),
+    el('p', { class: 'aviso-passo suave pequeno', texto: 'Se aparecer "Acesso negado ao app" ao ligar a permissão (Android 13 ou mais novo): vá em Configurações → Apps → Bíblia Estudo → ⋮ (três pontinhos) → Permitir configurações restritas. Depois volte aqui e ligue o aviso de novo.' }),
     el('div', { class: 'ajuste' }, el('span', { texto: 'Aviso por cima de outros apps' }), troca(!!c.sobre, () => { c.sobre = !c.sobre; if (c.sobre) pedirSobreDecorar(); })),
-    el('p', { class: 'aviso-passo suave pequeno', texto: 'Se aparecer "Acesso negado ao app" ao ligar a permissão (Android 13 ou mais novo): vá em Configurações → Apps → Bíblia Estudo → ⋮ (três pontinhos) → Permitir configurações restritas. Depois volte aqui e ligue "Aviso por cima de outros apps" de novo.' }),
     el('div', { class: 'ajuste' }, el('span', { texto: 'Verso que está decorando no papel de parede (tela normal)' }), troca(!!(E.config.papel || {}).tela, () => { const pp = E.config.papel || (E.config.papel = { tela: false, bloqueio: false, chave: '' }); pp.tela = !pp.tela; atualizarFundo(true); })),
-    el('div', { class: 'ajuste' }, el('span', { texto: 'Verso que está decorando na tela de bloqueio' }), troca(!!(E.config.papel || {}).bloqueio, () => { const pp = E.config.papel || (E.config.papel = { tela: false, bloqueio: false, chave: '' }); pp.bloqueio = !pp.bloqueio; atualizarFundo(true); })),
-    el('p', { class: 'suave pequeno', texto: 'Esse aviso precisa da permissão "Exibir sobre outros apps" no celular: Configurações → Apps → Bíblia Estudo. Sem ela, o aviso aparece só com a tela bloqueada e ao desbloquear. Sem som e sem vibração.' }));
+    el('div', { class: 'ajuste' }, el('span', { texto: 'Verso que está decorando na tela de bloqueio' }), troca(!!(E.config.papel || {}).bloqueio, () => { const pp = E.config.papel || (E.config.papel = { tela: false, bloqueio: false, chave: '' }); pp.bloqueio = !pp.bloqueio; atualizarFundo(true); })));
 }
 function cartaoFuncoes() {
   const R = E.config.recursos, cfg = E.config;
@@ -4347,27 +4374,29 @@ function decEst() { if (!E.decorar || typeof E.decorar !== 'object') E.decorar =
 function decCfg() { E.config.decorar = { por: 2, vezes: 3, revisaoDias: 15, ...(E.config.decorar || {}) }; return E.config.decorar; }
 function diasRevisao(cfg) { return cfg.revisaoDias === 'auto' ? 7 : (Number(cfg.revisaoDias) || 15); }
 function somaDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return hojeStr(d); }
-async function proximosVersos(n) {
-  const d = decEst(), out = []; let { b, c, v } = d.cursor || { b: 1, c: 1, v: 1 }; let guarda = 0;
-  while (out.length < n && guarda++ < 4000) {
-    const L = livro(b); if (!L) { b = 1; c = 1; v = 1; continue; }
-    if (c > L.caps.length) { b += 1; c = 1; v = 1; if (b > 66) b = 1; continue; }
-    const cap = await capitulo(E.config.versao, b, c), total = cap ? cap.length : 0;
-    if (v > total) { c += 1; v = 1; continue; }
-    const k = `${b}.${c}.${v}`; if (!d.itens[k]) out.push(k);
-    v += 1;
+// livros, capítulos e versículos que entram no escopo escolhido (em ordem)
+async function chavesDoEscopo(cfg) {
+  const livrosIds = cfg.escopo === 'livros' ? [...(cfg.livros || [])].sort((a, b) => a - b) : cfg.escopo === 'capitulo' ? [cfg.capB || 1] : Array.from({ length: 66 }, (_, i) => i + 1);
+  const out = [];
+  for (const b of livrosIds) {
+    const L = livro(b); if (!L) continue;
+    const caps = cfg.escopo === 'capitulo' ? [cfg.capC || 1] : Array.from({ length: L.caps.length }, (_, i) => i + 1);
+    for (const c of caps) { const n = versosNoCap(b, c); for (let v = 1; v <= n; v++) out.push(`${b}.${c}.${v}`); }
   }
-  d.cursor = { b, c, v }; return out;
+  return out;
 }
-// lista do dia: primeiro as repetições devidas, depois versos novos até chegar em "por"
+function assinaturaDec(cfg) { return JSON.stringify([cfg.por, cfg.escopo, cfg.livros, cfg.capB, cfg.capC, cfg.ordem, !!cfg.tudo]); }
+// lista do dia: primeiro as repetições devidas, depois versos novos até chegar em "por" (ou tudo, se marcado)
 async function listaDoDia() {
-  const d = decEst(), cfg = decCfg(), hoje = hojeStr();
-  if (d.dia && d.dia.data === hoje) return d.dia.ks;
-  const devidos = Object.entries(d.itens).filter(([, x]) => !x.dec && x.prox <= hoje).sort((a, b) => a[1].prox.localeCompare(b[1].prox)).map(([k]) => k).slice(0, cfg.por);
-  const faltam = Math.max(0, cfg.por - devidos.length);
-  const novos = faltam ? await proximosVersos(faltam) : [];
+  const d = decEst(), cfg = decCfg(), hoje = hojeStr(), sig = assinaturaDec(cfg);
+  if (d.dia && d.dia.data === hoje && d.dia.sig === sig) return d.dia.ks;
+  const limite = cfg.tudo ? Infinity : cfg.por;
+  const devidos = Object.entries(d.itens).filter(([, x]) => !x.dec && x.prox <= hoje).sort((a, b) => a[1].prox.localeCompare(b[1].prox)).map(([k]) => k).slice(0, limite);
+  const faltam = cfg.tudo ? Infinity : Math.max(0, cfg.por - devidos.length);
+  const cand = (await chavesDoEscopo(cfg)).filter((k) => !d.itens[k]);
+  const novos = (cfg.ordem === 'aleatorio' ? embaralhar(cand) : cand).slice(0, faltam);
   for (const k of novos) d.itens[k] = { n: 0, prox: hoje, dec: false, revisoes: 0 };
-  d.dia = { data: hoje, ks: [...devidos, ...novos] }; salvar();
+  d.dia = { data: hoje, sig, ks: [...devidos, ...novos] }; salvar();
   return d.dia.ks;
 }
 async function textoDeKey(k) {
@@ -4392,10 +4421,12 @@ async function sincronizarDecorar() {
   if (!Decorar) return;
   try {
     const cfg = decCfg(), ks = await listaDoDia(), itens = [];
-    for (const k of ks) { const t = await textoDeKey(k); itens.push({ k, t: t.t, nome: t.nome }); }
-    const diaPar = Math.floor(Date.now() / 86400000) % 2 === 0;
-    const folga = cfg.diasEntre === 2 && !diaPar; // "a cada 2 dias": dias de folga sem aviso
-    await Decorar.salvar({ itens, horas: folga ? [] : (HORAS_DECORAR[cfg.vezes] || HORAS_DECORAR[3]), sobre: !!cfg.sobre });
+    for (const k of ks.slice(0, 60)) { const t = await textoDeKey(k), cen = cenarioDe(k); itens.push({ k, t: t.t, nome: t.nome, c1: cen.c[0], c2: cen.c[2], fg: cen.fg }); }
+    const diaCiclo = Math.floor(Date.now() / 86400000);
+    const folga = (cfg.diasEntre || 1) > 1 && diaCiclo % (cfg.diasEntre || 1) !== 0; // repetir a cada X dias
+    const padrao = HORAS_DECORAR[cfg.vezes] || HORAS_DECORAR[3];
+    const horas = Array.from({ length: cfg.vezes || 3 }, (_, j) => (cfg.horas && cfg.horas[j]) || padrao[j] || '09:00');
+    await Decorar.salvar({ itens, horas: folga ? [] : horas, sobre: !!cfg.sobre });
     atualizarFundo(false);
   } catch { /* sem aviso nativo: segue normal */ }
 }
@@ -4405,14 +4436,17 @@ function quebrarLinhas(g, t, larg) {
   for (const p of t.split(' ')) { const x = l ? l + ' ' + p : p; if (g.measureText(x).width > larg && l) { out.push(l); l = p; } else l = x; }
   if (l) out.push(l); return out;
 }
-function desenharFundo(texto, ref) {
+function desenharFundo(texto, ref, cen) {
   const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1920; const g = cv.getContext('2d');
-  const grad = g.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, '#3b2a18'); grad.addColorStop(1, '#1a1208');
+  const grad = g.createLinearGradient(0, 0, 0, 1920); grad.addColorStop(0, cen.c[0]); grad.addColorStop(0.6, cen.c[1]); grad.addColorStop(1, cen.c[2]);
   g.fillStyle = grad; g.fillRect(0, 0, 1080, 1920);
-  g.textAlign = 'center'; g.fillStyle = '#e9c46a'; g.font = 'bold 52px sans-serif'; g.fillText('🧠 Decorar este verso', 540, 520);
-  g.fillStyle = '#fff8ea'; g.font = '64px serif';
+  g.beginPath(); g.fillStyle = 'rgba(255,240,200,.85)'; g.arc(780, 1380, 230, 0, Math.PI * 2); g.fill();
+  g.beginPath(); g.fillStyle = 'rgba(40,30,20,.35)'; g.moveTo(0, 1920); g.lineTo(0, 1500); g.quadraticCurveTo(300, 1400, 560, 1560); g.quadraticCurveTo(820, 1700, 1080, 1480); g.lineTo(1080, 1920); g.fill();
+  const fg = cen.fg === 'claro' ? '#fff8ea' : '#2b2118';
+  g.textAlign = 'center'; g.fillStyle = fg; g.font = 'bold 52px sans-serif'; g.fillText('🧠 Decorar este verso', 540, 520);
+  g.fillStyle = fg; g.font = '64px serif';
   let y = 640; for (const l of quebrarLinhas(g, `“${texto}”`, 900).slice(0, 14)) { g.fillText(l, 540, y); y += 84; }
-  g.fillStyle = '#e9c46a'; g.font = 'bold 52px sans-serif'; g.fillText(ref, 540, Math.min(y + 60, 1700));
+  g.fillStyle = fg; g.font = 'bold 52px sans-serif'; g.fillText(ref, 540, Math.min(y + 60, 1700));
   return cv.toDataURL('image/png');
 }
 // troca o papel de parede pelo verso que está sendo decorado (tela normal e/ou tela de bloqueio)
@@ -4424,7 +4458,7 @@ async function atualizarFundo(forcar) {
     const k = (await listaDoDia())[0]; if (!k) return;
     if (k === c.chave && !forcar) return;
     const t = await textoDeKey(k);
-    await Papel.definir({ png: desenharFundo(t.t, t.nome), tela: !!c.tela, bloqueio: !!c.bloqueio });
+    await Papel.definir({ png: desenharFundo(t.t, t.nome, cenarioDe(k)), tela: !!c.tela, bloqueio: !!c.bloqueio });
     c.chave = k; salvar();
   } catch { /* sem trocar o papel */ }
 }
@@ -4455,8 +4489,21 @@ function cartaoRevisao(info, k) {
       el('button', { class: 'btn pequeno', onclick: () => marcarDecorar(k, 'lembrei') }, '💪 Lembrei'),
       el('button', { class: 'btn pequeno fantasma', onclick: () => marcarDecorar(k, 'esqueci') }, '😕 Esqueci')));
 }
+// cenários dos versos (fundo + desenho simples)
+const CENARIOS = [
+  { nome: 'Amanhecer', c: ['#ff9a8b', '#ffd194', '#7f5a83'], fg: 'claro', svg: '<svg viewBox="0 0 300 160" preserveAspectRatio="none"><circle cx="150" cy="120" r="50" fill="#ffe59a" opacity=".9"/><path d="M0 160 L0 110 Q70 70 140 110 T300 100 L300 160Z" fill="#7a4e7c" opacity=".7"/></svg>' },
+  { nome: 'Mar ao entardecer', c: ['#1e3c72', '#f6a46b', '#ffd9a0'], fg: 'claro', svg: '<svg viewBox="0 0 300 160" preserveAspectRatio="none"><circle cx="220" cy="90" r="34" fill="#ffd27a"/><path d="M0 120 Q75 105 150 120 T300 120 L300 160 L0 160Z" fill="#1e3c72" opacity=".75"/><path d="M0 140 Q75 128 150 140 T300 140 L300 160 L0 160Z" fill="#16294d" opacity=".85"/></svg>' },
+  { nome: 'Floresta', c: ['#0b3d2e', '#2e7d5b', '#a8e6a1'], fg: 'claro', svg: '<svg viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M20 160 L50 60 L80 160Z M70 160 L100 40 L130 160Z M170 160 L200 50 L230 160Z M220 160 L260 70 L290 160Z" fill="#0b3d2e" opacity=".8"/></svg>' },
+  { nome: 'Noite estrelada', c: ['#0b1026', '#1c2a5a', '#3b4f9c'], fg: 'claro', svg: '<svg viewBox="0 0 300 160" preserveAspectRatio="none"><circle cx="240" cy="40" r="18" fill="#f5f1d0"/><circle cx="60" cy="30" r="2" fill="#fff"/><circle cx="120" cy="55" r="1.6" fill="#fff"/><circle cx="180" cy="22" r="2" fill="#fff"/><circle cx="90" cy="90" r="1.5" fill="#fff"/><path d="M0 160 L0 120 Q100 100 180 125 T300 115 L300 160Z" fill="#0b1026" opacity=".7"/></svg>' },
+  { nome: 'Campo dourado', c: ['#f7e7a1', '#e9b44c', '#b8741a'], fg: 'escuro', svg: '<svg viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M0 160 Q80 110 160 130 T300 120 L300 160Z" fill="#b8741a" opacity=".6"/><path d="M0 160 Q120 140 300 150 L300 160Z" fill="#8a5a12" opacity=".5"/></svg>' },
+  { nome: 'Montanha', c: ['#e0eafc', '#9fb8d8', '#4a6fa5'], fg: 'escuro', svg: '<svg viewBox="0 0 300 160" preserveAspectRatio="none"><path d="M0 160 L70 70 L120 120 L170 50 L240 130 L300 90 L300 160Z" fill="#4a6fa5" opacity=".75"/><path d="M0 160 L60 110 L110 140 L300 130 L300 160Z" fill="#2c4a78" opacity=".7"/></svg>' },
+];
+function cenarioDe(k) { let h = 0; for (const ch of String(k)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return CENARIOS[h % CENARIOS.length]; }
+function embaralhar(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function cartaoDecorar(info, k, botoes, extra) {
-  return el('div', { class: 'verso-dia decor-card' },
+  const cen = cenarioDe(k), arte = document.createElement('div'); arte.className = 'cena-arte'; arte.innerHTML = cen.svg;
+  return el('div', { class: 'verso-dia decor-card cena-card ' + (cen.fg === 'claro' ? 'cena-claro' : 'cena-escuro'), style: `background:linear-gradient(165deg, ${cen.c[0]}, ${cen.c[1]} 60%, ${cen.c[2]})` },
+    arte,
     el('div', { class: 'entre' }, el('span', { class: 'tema-chip', texto: '🧠 Decorar' }), extra ? el('span', { class: 'suave pequeno', texto: extra }) : null),
     el('blockquote', { class: 'verso-texto', texto: `“${info.t}”` }),
     el('div', { class: 'verso-ref', texto: info.nome }),
@@ -4509,14 +4556,19 @@ async function telaDia(m) {
     el('button', { class: 'btn pequeno', onclick: () => marcarDecorar(k, 'sei') }, '✅ Sei de cor'),
     el('button', { class: 'btn pequeno fantasma', onclick: () => marcarDecorar(k, 'ainda') }, '🔁 Ainda não'),
     el('button', { class: 'btn pequeno fantasma', onclick: () => marcarDecorar(k, 'ja') }, '🏁 Já decorei')];
-  for (const k of ks) {
+  const mostrar = ks.slice(0, 200), col = el('div', { class: 'coluna-versos' });
+  for (const k of mostrar) {
     const info = await textoDeKey(k); if (aba !== 'dia') return;
-    add(m, cartaoDecorar(info, k, botoesAtivos, d.itens[k] && d.itens[k].n ? `${d.itens[k].n}ª vez` : 'Novo'));
+    col.append(cartaoDecorar(info, k, botoesAtivos, d.itens[k] && d.itens[k].n ? `${d.itens[k].n}ª vez` : 'Novo'));
   }
-  if (!ks.length) add(m, el('p', { class: 'suave', texto: 'Nada para hoje. Volte amanhã.' }));
+  add(m, col);
+  if (ks.length > mostrar.length) add(m, el('p', { class: 'suave pequeno', texto: `Mostrando ${mostrar.length} de ${ks.length} versos. Os outros aparecem conforme você marca.` }));
+  if (!ks.length) add(m, el('p', { class: 'suave', texto: cfg.escopo === 'livros' && !(cfg.livros || []).length ? 'Escolha os livros nos ajustes de Decorar versos.' : 'Nada para hoje. Volte amanhã.' }));
   if (revisaoHoje.length) {
     add(m, el('div', { class: 'secao-titulo', texto: 'Revisão: você já disse que decorou' }));
-    for (const k of revisaoHoje) { const info = await textoDeKey(k); if (aba !== 'dia') return; add(m, cartaoRevisao(info, k)); }
+    const colRev = el('div', { class: 'coluna-versos' });
+    for (const k of revisaoHoje) { const info = await textoDeKey(k); if (aba !== 'dia') return; colRev.append(cartaoRevisao(info, k)); }
+    add(m, colRev);
   }
   const lista = (titulo, filtro, dica) => {
     const itens = Object.entries(d.itens).filter(filtro).sort((a, b) => a[1].prox.localeCompare(b[1].prox));

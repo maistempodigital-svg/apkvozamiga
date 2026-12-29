@@ -1490,3 +1490,20 @@ body:has(#painel:not([hidden])) :is(#barraCaps, #barraRapidas, #barraLidos) { vi
 .dia-sem.on { background: color-mix(in srgb, var(--ouro) 22%, transparent); border-color: var(--ouro); }
 .dia-sem b { font-size: 16px; }
 .dia-sem small { opacity: .7; }
+
+/* Decorar: cenários, cartões em coluna, campos dos ajustes */
+.coluna-versos { display: flex; flex-direction: column; gap: 14px; }
+.cena-card { position: relative; overflow: hidden; color: #fff; border: none; animation: entrarVerso .35s ease-out both; }
+.cena-card.cena-escuro { color: #2b2118; }
+.cena-arte { position: absolute; left: 0; right: 0; bottom: 0; height: 46%; pointer-events: none; opacity: .95; }
+.cena-arte svg { width: 100%; height: 100%; display: block; }
+.cena-card > *:not(.cena-arte) { position: relative; }
+.cena-card .verso-ref, .cena-card .tema-chip, .cena-card .suave { color: inherit; }
+.cena-card.cena-claro .tema-chip { background: rgba(255,255,255,.18); color: #fff; }
+.cena-card.cena-escuro .tema-chip { background: rgba(255,255,255,.4); color: #2b2118; }
+@keyframes entrarVerso { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.linha-campos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.campo-num, .campo-hora, .campo-sel { padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--linha); background: transparent; color: inherit; font-size: 16px; min-width: 0; }
+.campo-num { width: 90px; }
+.campo-hora { width: 120px; }
+.campo-sel { max-width: 100%; }

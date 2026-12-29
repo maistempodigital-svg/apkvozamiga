@@ -78,25 +78,30 @@ public final class DecorarNativo {
         try {
             JSONObject item = itens.getJSONObject(pos);
             final String chave = item.getString("k");
+            boolean claro = !"escuro".equals(item.optString("fg", "claro"));
+            String corTexto = claro ? "#fff8ea" : "#2b2118";
+            String corDestaque = claro ? "#ffe7a8" : "#8a5a1e";
             LinearLayout raiz = new LinearLayout(c);
             raiz.setOrientation(LinearLayout.VERTICAL);
             raiz.setGravity(Gravity.CENTER);
-            raiz.setBackgroundColor(Color.parseColor("#F4EDE0"));
+            int topo = Color.parseColor(item.optString("c1", "#3b2a18"));
+            int base = Color.parseColor(item.optString("c2", "#1a1208"));
+            raiz.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { topo, base }));
             int pad = dp(c, 24);
             raiz.setPadding(pad, dp(c, 56), pad, pad);
 
-            TextView titulo = texto(c, "🧠 Decorar este verso", 15, "#8a5a1e", true);
+            TextView titulo = texto(c, "🧠 Decorar este verso", 15, corDestaque, true);
             titulo.setGravity(Gravity.CENTER);
             raiz.addView(titulo);
 
-            TextView corpo = texto(c, "“" + item.getString("t") + "”", 20, "#2b2118", false);
+            TextView corpo = texto(c, "“" + item.getString("t") + "”", 20, corTexto, false);
             corpo.setGravity(Gravity.CENTER);
             corpo.setTypeface(Typeface.SERIF);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
             lp.topMargin = dp(c, 24); lp.bottomMargin = dp(c, 16);
             raiz.addView(corpo, lp);
 
-            TextView ref = texto(c, item.getString("nome"), 16, "#8a5a1e", true);
+            TextView ref = texto(c, item.getString("nome"), 16, corDestaque, true);
             ref.setGravity(Gravity.CENTER);
             raiz.addView(ref);
 
@@ -117,7 +122,9 @@ public final class DecorarNativo {
                 android.graphics.PixelFormat.TRANSLUCENT);
             wp.gravity = Gravity.CENTER;
             v[0] = raiz;
+            raiz.setAlpha(0f);
             wm.addView(raiz, wp);
+            raiz.animate().alpha(1f).setDuration(260).start();
         } catch (Exception ignored) { }
     }
 
