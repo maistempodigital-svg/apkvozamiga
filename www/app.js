@@ -1991,9 +1991,7 @@ function cartaoDecorarAjustes() {
       opcoes(auto ? 'auto' : 'dias', [['dias', 'Em dias'], ['auto', 'Automático (7 em 7)']], (v) => (c.revisaoDias = v === 'auto' ? 'auto' : 15)),
       auto ? null : numero(Number(c.revisaoDias) || 15, 1, 365, (v) => (c.revisaoDias = v)))),
     el('p', { class: 'aviso-passo suave pequeno', texto: 'Se aparecer "Acesso negado ao app" ao ligar a permissão (Android 13 ou mais novo): vá em Configurações → Apps → Bíblia Estudo → ⋮ (três pontinhos) → Permitir configurações restritas. Depois volte aqui e ligue o aviso de novo.' }),
-    el('div', { class: 'ajuste' }, el('span', { texto: 'Aviso por cima de outros apps' }), troca(!!c.sobre, () => { c.sobre = !c.sobre; if (c.sobre) pedirSobreDecorar(); })),
-    el('div', { class: 'ajuste' }, el('span', { texto: 'Verso que está decorando no papel de parede (tela normal)' }), troca(!!(E.config.papel || {}).tela, () => { const pp = E.config.papel || (E.config.papel = { tela: false, bloqueio: false, chave: '' }); pp.tela = !pp.tela; atualizarFundo(true); })),
-    el('div', { class: 'ajuste' }, el('span', { texto: 'Verso que está decorando na tela de bloqueio' }), troca(!!(E.config.papel || {}).bloqueio, () => { const pp = E.config.papel || (E.config.papel = { tela: false, bloqueio: false, chave: '' }); pp.bloqueio = !pp.bloqueio; atualizarFundo(true); })));
+    el('div', { class: 'ajuste' }, el('span', { texto: 'Aviso por cima de outros apps' }), troca(!!c.sobre, () => { c.sobre = !c.sobre; if (c.sobre) pedirSobreDecorar(); })));
 }
 function cartaoFuncoes() {
   const R = E.config.recursos, cfg = E.config;
@@ -4488,7 +4486,7 @@ async function atualizarFundo(forcar) {
     const k = (await listaDoDia())[0]; if (!k) return;
     if (k === c.chave && !forcar) return;
     const t = await textoDeKey(k);
-    await Papel.definir({ png: desenharFundo(t.t, t.nome, cenarioDe(k)), tela: !!c.tela, bloqueio: !!c.bloqueio });
+    await Papel.definir({ png: desenharFundo(t.t, t.nome, cenarioDe(k)), tela: false, bloqueio: false });
     c.chave = k; salvar();
   } catch { /* sem trocar o papel */ }
 }
@@ -4590,7 +4588,7 @@ function cartaoLembretesDecorar() {
 // bloquinho nos Ajustes que leva para as configurações do Decorar
 function cartaoBloquinhoDecorar() {
   return el('div', { class: 'cartao' }, el('h3', { texto: '🧠 Decorar versos' }),
-    el('p', { class: 'suave pequeno', texto: 'Versos por vez, horários, revisão, aviso e papel de parede ficam na própria aba Decorar versos.' }),
+    el('p', { class: 'suave pequeno', texto: 'Versos por vez, dias, horários, revisão e aviso ficam na própria aba Decorar versos.' }),
     el('button', { class: 'btn pequeno', onclick: () => { decSecao = 'ajustes'; irAba('dia'); } }, 'Abrir configurações do Decorar'));
 }
 async function telaDia(m) {
