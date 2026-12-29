@@ -23,6 +23,12 @@ import android.graphics.Shader;
 import android.graphics.RectF;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.util.Base64;
+import android.graphics.Outline;
+import android.view.ViewOutlineProvider;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -101,55 +107,7 @@ public final class DecorarNativo {
         } catch (Exception ignored) { }
     }
 
-    /** Cena animada no fundo de cada verso: céu em degradê, sol que anda devagar e morros em camadas. */
-    static final class CenaView extends View {
-        final int c1, c2, sol;
-        final float raio;
-        float fase = 0f;
-        ValueAnimator va;
-        CenaView(Context ctx, int c1, int c2, int sol, float raio) {
-            super(ctx);
-            this.c1 = c1; this.c2 = c2; this.sol = sol; this.raio = raio;
-            va = ValueAnimator.ofFloat(0f, 1f);
-            va.setDuration(9000);
-            va.setRepeatCount(ValueAnimator.INFINITE);
-            va.setRepeatMode(ValueAnimator.REVERSE);
-            va.addUpdateListener(a -> { fase = (float) a.getAnimatedValue(); invalidate(); });
-            va.start();
-        }
-        @Override protected void onDetachedFromWindow() {
-            if (va != null) va.cancel();
-            super.onDetachedFromWindow();
-        }
-        @Override protected void onDraw(Canvas cv) {
-            int w = getWidth(), h = getHeight();
-            if (w == 0 || h == 0) return;
-            Path recorte = new Path();
-            recorte.addRoundRect(new RectF(0, 0, w, h), raio, raio, Path.Direction.CW);
-            cv.clipPath(recorte);
-            Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-            p.setShader(new LinearGradient(0, 0, 0, h, c1, c2, Shader.TileMode.CLAMP));
-            cv.drawRect(0, 0, w, h, p);
-            p.setShader(null);
-            p.setColor(sol); p.setAlpha(110);
-            cv.drawCircle(w * (0.2f + 0.6f * fase), h * 0.36f, w * 0.14f, p);
-            Path morro1 = new Path();
-            morro1.moveTo(0, h); morro1.lineTo(0, h * 0.70f);
-            morro1.quadTo(w * 0.25f, h * (0.58f - 0.03f * fase), w * 0.5f, h * 0.74f);
-            morro1.quadTo(w * 0.75f, h * 0.88f, w, h * 0.64f);
-            morro1.lineTo(w, h); morro1.close();
-            p.setColor(Color.argb(70, 0, 0, 0));
-            cv.drawPath(morro1, p);
-            Path morro2 = new Path();
-            morro2.moveTo(0, h); morro2.lineTo(0, h * 0.84f);
-            morro2.quadTo(w * (0.4f + 0.1f * fase), h * 0.76f, w * 0.8f, h * 0.88f);
-            morro2.lineTo(w, h * 0.82f); morro2.lineTo(w, h); morro2.close();
-            p.setColor(Color.argb(90, 0, 0, 0));
-            cv.drawPath(morro2, p);
-        }
-    }
-
-    /** Mostra todos os versos de hoje ainda não respondidos, um embaixo do outro, só cartões e botões. */
+    /** Mostra os versos de hoje ainda não respondidos, um embaixo do outro: a imagem do cartão com os botões por cima. */
     static void mostrar(final Context c) {
         if (!podeSobrepor(c)) return;
         // Shabat (sexta 15h até sábado à noite): o aviso não aparece
@@ -166,59 +124,64 @@ public final class DecorarNativo {
         coluna.setOrientation(LinearLayout.VERTICAL);
         final int[] restantes = {0};
         try {
+            int ordem = 0;
             for (int i = 0; i < todos.length(); i++) {
                 JSONObject item = todos.getJSONObject(i);
                 final String chave = item.getString("k");
                 if (feitos.contains(chave)) continue;
-                int topo = Color.parseColor(item.optString("c1", "#3b2a18"));
-                int base = Color.parseColor(item.optString("c2", "#1a1208"));
-                int sol = "escuro".equals(item.optString("fg", "claro")) ? Color.parseColor("#fff3d6") : Color.parseColor("#ffe7a8");
-
                 final FrameLayout cartao = new FrameLayout(c);
-                CenaView cena = new CenaView(c, topo, base, sol, dp(c, 18));
-                cartao.addView(cena, new FrameLayout.LayoutParams(-1, -1));
+                final float raio = dp(c, 18);
+                cartao.setOutlineProvider(new ViewOutlineProvider() {
+                    @Override public void getOutline(View view, Outline outline) { outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), raio); }
+                });
+                cartao.setClipToOutline(true);
 
-                LinearLayout conteudo = new LinearLayout(c);
-                conteudo.setOrientation(LinearLayout.VERTICAL);
-                int pad = dp(c, 16);
-                conteudo.setPadding(pad, dp(c, 18), pad, dp(c, 16));
+                String img = item.optString("img", "");
+                Bitmap bmp = null;
+                if (img.length() > 0) {
+                    try { byte[] bytes = Base64.decode(img, Base64.DEFAULT); bmp = BitmapFactory.decodeByteArray(bytes, 0, bytes.length); } catch (Exception ignored) { }
+                }
+                if (bmp != null) {
+                    ImageView iv = new ImageView(c);
+                    iv.setImageBitmap(bmp);
+                    iv.setAdjustViewBounds(true);
+                    iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                    cartao.addView(iv, new FrameLayout.LayoutParams(-1, -2));
+                } else {
+                    // sem imagem: texto numa caixa clara, com o mesmo cenário de cor
+                    int topo = Color.parseColor(item.optString("c1", "#3b2a18"));
+                    int base = Color.parseColor(item.optString("c2", "#1a1208"));
+                    LinearLayout fundoTxt = new LinearLayout(c);
+                    fundoTxt.setOrientation(LinearLayout.VERTICAL);
+                    fundoTxt.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { topo, base }));
+                    int pad = dp(c, 18);
+                    fundoTxt.setPadding(pad, pad, pad, dp(c, 80));
+                    TextView corpo = texto(c, "“" + item.getString("t") + "”", 18, "#2b2118", false);
+                    corpo.setTypeface(Typeface.SERIF);
+                    corpo.setBackgroundColor(Color.parseColor("#f5ecdc"));
+                    corpo.setPadding(dp(c, 14), dp(c, 14), dp(c, 14), dp(c, 14));
+                    fundoTxt.addView(corpo, new LinearLayout.LayoutParams(-1, -2));
+                    cartao.addView(fundoTxt, new FrameLayout.LayoutParams(-1, -2));
+                }
 
-                // painel escuro atrás do texto: garante a leitura com letras brancas
-                LinearLayout painel = new LinearLayout(c);
-                painel.setOrientation(LinearLayout.VERTICAL);
-                GradientDrawable pf = new GradientDrawable();
-                pf.setColor(Color.parseColor("#8c1a1008"));
-                pf.setCornerRadius(dp(c, 14));
-                painel.setBackground(pf);
-                int pp = dp(c, 14);
-                painel.setPadding(pp, pp, pp, pp);
-
-                TextView corpo = texto(c, "“" + item.getString("t") + "”", 18, "#ffffff", false);
-                corpo.setTypeface(Typeface.SERIF);
-                corpo.setShadowLayer(dp(c, 3), 0, dp(c, 1), Color.parseColor("#66000000"));
-                painel.addView(corpo, new LinearLayout.LayoutParams(-1, -2));
-
-                TextView ref = texto(c, item.getString("nome"), 14, "#ffe7a8", true);
-                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
-                rlp.topMargin = dp(c, 8);
-                painel.addView(ref, rlp);
-                conteudo.addView(painel, new LinearLayout.LayoutParams(-1, -2));
-
-                final LinearLayout[] cartaoRef = {null};
+                final View[] refCartao = {cartao};
                 LinearLayout linha = new LinearLayout(c);
                 linha.setOrientation(LinearLayout.HORIZONTAL);
-                LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
-                blp.topMargin = dp(c, 14);
-                final View[] refCartao = {cartao};
                 Button sei = botaoPequeno(c, "✅ Sei de cor", "#8a5a1e", "#ffffff", () -> responder(c, wm, v, coluna, refCartao[0], restantes, chave, "sei"));
                 Button ainda = botaoPequeno(c, "🔁 Ainda não", "#fff8ea", "#8a5a1e", () -> responder(c, wm, v, coluna, refCartao[0], restantes, chave, "ainda"));
                 Button ja = botaoPequeno(c, "🏁 Já decorei", "#fff8ea", "#8a5a1e", () -> responder(c, wm, v, coluna, refCartao[0], restantes, chave, "ja"));
                 linha.addView(sei, pequenoLp(c, 0, 0));
                 linha.addView(ainda, pequenoLp(c, 6, 6));
                 linha.addView(ja, pequenoLp(c, 6, 0));
-                conteudo.addView(linha, blp);
+                FrameLayout.LayoutParams llp = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
+                llp.leftMargin = dp(c, 14); llp.rightMargin = dp(c, 14); llp.bottomMargin = dp(c, 14);
+                cartao.addView(linha, llp);
 
-                cartao.addView(conteudo, new FrameLayout.LayoutParams(-1, -2));
+                // entrada com movimento: cada verso aparece um pouco depois do anterior
+                cartao.setAlpha(0f); cartao.setScaleX(0.94f); cartao.setScaleY(0.94f);
+                cartao.animate().alpha(1f).scaleX(1f).scaleY(1f).setStartDelay(ordem * 140L).setDuration(420).start();
+                ordem++;
+
                 LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, -2);
                 clp.bottomMargin = dp(c, 14);
                 coluna.addView(cartao, clp);
@@ -235,7 +198,7 @@ public final class DecorarNativo {
         ScrollView rolagem = new ScrollView(c);
         rolagem.addView(coluna);
         raiz.addView(rolagem, new LinearLayout.LayoutParams(-1, 0, 1f));
-        Button fechar = botaoPequeno(c, "✕ Fechar", "#00000000", "#ffffff", () -> fechar(wm, v));
+        Button fechar = botaoPequeno(c, "✕ Fechar", "#b3000000", "#ffffff", () -> fechar(wm, v));
         LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(-2, dp(c, 40));
         flp.topMargin = dp(c, 8);
         raiz.addView(fechar, flp);

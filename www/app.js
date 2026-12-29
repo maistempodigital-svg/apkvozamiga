@@ -1981,6 +1981,7 @@ function cartaoDecorarAjustes() {
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Quantas vezes por dia' }), numero(c.vezes, 1, 12, (v) => (c.vezes = v))),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Horários (um para cada vez)' }), el('div', { class: 'linha-campos' }, ...horas)),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Repetir a cada quantos dias (1 = todo dia)' }), numero(c.diasEntre || 1, 1, 60, (v) => (c.diasEntre = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Esconder mais palavras a cada quantos dias' }), numero(c.passoDias || 1, 1, 30, (v) => (c.passoDias = v))),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Ordem dos versos' }), opcoes(c.ordem || 'ordem', [['ordem', 'Em ordem'], ['aleatorio', 'Aleatório']], (v) => (c.ordem = v))),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'De onde vêm os versos' }), opcoes(c.escopo || 'biblia', [['biblia', 'Toda a Bíblia'], ['livros', 'Livros escolhidos'], ['capitulo', 'Um capítulo'], ['secao', 'Um título ou subtítulo']], (v) => { c.escopo = v; c.secaoIdx = 0; })),
     escolherLivros,
@@ -4391,7 +4392,7 @@ function versoDoDia(d) { const n = diaDoAno(d), t = VERSOS_DIA[n % VERSOS_DIA.le
 // ---------- DECORAR VERSOS (substitui o verso do dia) ----------
 const PASSOS_DECORAR = [1, 3, 7, 14, 30]; // dias entre as repetições antes de decorado
 function decEst() { if (!E.decorar || typeof E.decorar !== 'object') E.decorar = { itens: {}, cursor: null, dia: null }; E.decorar.itens ||= {}; return E.decorar; }
-function decCfg() { E.config.decorar = { por: 2, vezes: 3, revisaoDias: 15, ...(E.config.decorar || {}) }; return E.config.decorar; }
+function decCfg() { E.config.decorar = { por: 2, vezes: 3, revisaoDias: 15, passoDias: 1, ...(E.config.decorar || {}) }; return E.config.decorar; }
 function diasRevisao(cfg) { return cfg.revisaoDias === 'auto' ? 7 : (Number(cfg.revisaoDias) || 15); }
 function somaDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return hojeStr(d); }
 // livros, capítulos e versículos que entram no escopo escolhido (em ordem)
@@ -4449,7 +4450,12 @@ async function sincronizarDecorar() {
   if (!Decorar) return;
   try {
     const cfg = decCfg(), ks = await listaDoDia(), itens = [];
-    for (const k of ks.slice(0, 60)) { const t = await textoDeKey(k), cen = cenarioDe(k), fase = Math.min((decEst().itens[k] || {}).n || 0, 4); itens.push({ k, t: textoComLacunas(t.t, fase, k), tc: t.t, nome: t.nome, c1: cen.c[0], c2: cen.c[2], fg: cen.fg }); }
+    for (const [idx, k] of ks.slice(0, 60).entries()) {
+      const t = await textoDeKey(k), cen = cenarioDe(k), fase = faseDoItem(decEst().itens[k], cfg), txt = textoComLacunas(t.t, fase, k);
+      let img = '';
+      if (idx < 8) { try { img = (await cartaoImagem({ t: t.t, nome: t.nome, k }, fase, cen)).split(',')[1] || ''; } catch { /* sem imagem: usa o texto */ } }
+      itens.push({ k, t: txt, tc: t.t, nome: t.nome, c1: cen.c[0], c2: cen.c[2], fg: cen.fg, img });
+    }
     const diaCiclo = Math.floor(Date.now() / 86400000);
     const folga = ((cfg.diasEntre || 1) > 1 && diaCiclo % (cfg.diasEntre || 1) !== 0) || !hojeEDiaDeDecorar(cfg); // repetir a cada X dias e só nos dias escolhidos
     const padrao = HORAS_DECORAR[cfg.vezes] || HORAS_DECORAR[3];
@@ -4529,11 +4535,38 @@ function diasDoCfg(cfg) { return Array.isArray(cfg.dias) ? cfg.dias : [0, 1, 2, 
 function hojeEDiaDeDecorar(cfg) { return diasDoCfg(cfg).includes(new Date().getDay()); }
 function hashStr(s) { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
 // versão com palavras escondidas: a cada fase, mais palavras somem (fase 0 = verso inteiro)
+// fase = quantos "passos" de palavras escondidas: 1 a cada X dias (X = passoDias nos ajustes), até 5 (só traços)
+function faseDoItem(it, cfg) {
+  if (!it || !it.ini) return 0;
+  const dias = Math.floor((Date.now() - it.ini) / 864e5);
+  return Math.min(5, Math.floor(dias / Math.max(1, Number(cfg.passoDias) || 1)));
+}
 function textoComLacunas(t, fase, k) {
   if (!fase) return t;
-  if (fase >= 4) return '';
-  const pct = [0, 25, 50, 75][fase];
-  return t.split(' ').map((w, i) => (w.length > 2 && hashStr(`${k}#${i}`) % 100 < pct ? '____' : w)).join(' ');
+  const pct = [0, 20, 40, 60, 80, 100][Math.min(5, fase)];
+  return t.split(' ').map((w, i) => (pct >= 100 || (w.length > 2 && hashStr(`${k}#${i}`) % 100 < pct) ? '____' : w)).join(' ');
+}
+// imagem do cartão (cenário + caixa clara com o verso), para o pop-up por cima de outros apps
+async function cartaoImagem(info, fase, cen) {
+  const W = 900, H = 600, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, cen.c[0]); grad.addColorStop(0.6, cen.c[1]); grad.addColorStop(1, cen.c[2]);
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  try {
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(cen.svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')); });
+    g.drawImage(im, 0, H * 0.5, W, H * 0.5);
+  } catch { /* sem desenho de fundo */ }
+  const txt = `“${textoComLacunas(info.t, fase, info.k || '')}”`;
+  let size = 44, linhas = [];
+  for (; size >= 24; size -= 2) { g.font = `${size}px serif`; linhas = quebrarLinhas(g, txt, 720); if (linhas.length * size * 1.35 <= 300) break; }
+  const alt = linhas.length * size * 1.35 + 110, px = 50, py = 40, pw = W - 100;
+  g.fillStyle = 'rgba(255,248,234,.94)'; g.beginPath();
+  if (g.roundRect) g.roundRect(px, py, pw, alt, 28); else g.rect(px, py, pw, alt);
+  g.fill();
+  g.fillStyle = '#2b2118'; g.font = `${size}px serif`; g.textAlign = 'left';
+  let y = py + 30 + size; for (const l of linhas) { g.fillText(l, px + 40, y); y += size * 1.35; }
+  g.fillStyle = '#8a5a1e'; g.font = 'bold 28px sans-serif';
+  g.fillText(info.nome, px + 40, py + alt - 30);
+  return cv.toDataURL('image/jpeg', 0.85);
 }
 function durDecorar(it) {
   if (!it || !it.ini || !it.decTs) return null;
@@ -4556,8 +4589,8 @@ function cenarioDe(k) { let h = 0; for (const ch of String(k)) h = (h * 31 + ch.
 function embaralhar(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function cartaoDecorar(info, k, botoes, extra) {
   const cen = cenarioDe(k), arte = document.createElement('div'); arte.className = 'cena-arte'; arte.innerHTML = cen.svg;
-  const it = decEst().itens[k] || {}, fase = Math.min(it.n || 0, 4);
-  const corpo = el('blockquote', { class: 'verso-texto', texto: fase >= 4 ? 'Diga o verso de cor' : `“${textoComLacunas(info.t, fase, k)}”` });
+  const it = decEst().itens[k] || {}, fase = faseDoItem(it, decCfg());
+  const corpo = el('blockquote', { class: 'verso-texto', texto: `“${textoComLacunas(info.t, fase, k)}”` });
   const ver = el('button', { class: 'btn pequeno fantasma', onclick: () => { corpo.textContent = `“${info.t}”`; ver.hidden = true; } }, '👁️ Ver o verso');
   return el('div', { class: 'verso-dia decor-card cena-card ' + (cen.fg === 'claro' ? 'cena-claro' : 'cena-escuro'), style: `background:linear-gradient(165deg, ${cen.c[0]}, ${cen.c[1]} 60%, ${cen.c[2]})` },
     arte,
