@@ -1949,6 +1949,7 @@ function cartaoDecorarAjustes() {
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Com que frequência' }), escolhasDec(c.diasEntre || 1, [[1, 'Todo dia'], [2, 'A cada 2 dias']], (v) => (c.diasEntre = v))),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Revisão depois de decorado' }), escolhasDec(c.revisaoDias, [[15, '15 dias'], [30, '30 dias'], [60, '60 dias'], ['auto', 'Automático (de 7 em 7 dias)']], (v) => (c.revisaoDias = v))),
     el('div', { class: 'ajuste' }, el('span', { texto: 'Aviso por cima de outros apps' }), troca(!!c.sobre, () => { c.sobre = !c.sobre; if (c.sobre) pedirSobreDecorar(); })),
+    el('p', { class: 'aviso-passo suave pequeno', texto: 'Se aparecer "Acesso negado ao app" ao ligar a permissão (Android 13 ou mais novo): vá em Configurações → Apps → Bíblia Estudo → ⋮ (três pontinhos) → Permitir configurações restritas. Depois volte aqui e ligue "Aviso por cima de outros apps" de novo.' }),
     el('div', { class: 'ajuste' }, el('span', { texto: 'Verso que está decorando no papel de parede (tela normal)' }), troca(!!(E.config.papel || {}).tela, () => { const pp = E.config.papel || (E.config.papel = { tela: false, bloqueio: false, chave: '' }); pp.tela = !pp.tela; atualizarFundo(true); })),
     el('div', { class: 'ajuste' }, el('span', { texto: 'Verso que está decorando na tela de bloqueio' }), troca(!!(E.config.papel || {}).bloqueio, () => { const pp = E.config.papel || (E.config.papel = { tela: false, bloqueio: false, chave: '' }); pp.bloqueio = !pp.bloqueio; atualizarFundo(true); })),
     el('p', { class: 'suave pequeno', texto: 'Esse aviso precisa da permissão "Exibir sobre outros apps" no celular: Configurações → Apps → Bíblia Estudo. Sem ela, o aviso aparece só com a tela bloqueada e ao desbloquear. Sem som e sem vibração.' }));
@@ -4439,7 +4440,7 @@ async function aplicarRespostasDecorar() {
 // ao ligar "por cima de outros apps", pede a permissão do Android
 async function pedirSobreDecorar() {
   if (!Decorar) return;
-  try { const r = await Decorar.permissao(); if (!r.sobre) await Decorar.pedirPermissao(); } catch { /* */ }
+  try { const r = await Decorar.permissao(); if (!r.sobre) { await Decorar.pedirPermissao(); aviso('Ligue a permissão e volte. Se der "Acesso negado", veja o passo a passo logo abaixo.'); } } catch { /* */ }
 }
 // revisão: mostra livro, capítulo e versículo; a pessoa diz de cor e só depois confere o texto
 function cartaoRevisao(info, k) {
