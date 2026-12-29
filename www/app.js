@@ -4495,7 +4495,7 @@ async function aplicarRespostasDecorar() {
   if (!Decorar) return;
   try {
     const r = await Decorar.pegarRespostas();
-    for (const x of (r.respostas || [])) { if (x.acao === 'sei' || x.acao === 'ainda') marcarDecorar(x.k, x.acao); }
+    for (const x of (r.respostas || [])) { if (x.acao === 'sei' || x.acao === 'ainda' || x.acao === 'ja') marcarDecorar(x.k, x.acao); }
   } catch { /* */ }
 }
 // ao ligar "por cima de outros apps", pede a permissão do Android
