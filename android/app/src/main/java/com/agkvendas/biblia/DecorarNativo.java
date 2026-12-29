@@ -16,6 +16,7 @@ import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import org.json.JSONArray;
@@ -62,6 +63,37 @@ public final class DecorarNativo {
     }
 
     /** Mostra o próximo verso pendente por cima de tudo (se a permissão estiver ligada). */
+    static String hojeKey() {
+        Calendar h = Calendar.getInstance();
+        return h.get(Calendar.YEAR) + "-" + (h.get(Calendar.MONTH) + 1) + "-" + h.get(Calendar.DAY_OF_MONTH);
+    }
+
+    /** Versos já respondidos hoje (o aviso não mostra de novo os que já foram respondidos). */
+    static java.util.HashSet<String> feitosHoje(Context c) {
+        java.util.HashSet<String> set = new java.util.HashSet<>();
+        SharedPreferences p = prefs(c);
+        try {
+            JSONObject f = new JSONObject(p.getString("feitos", "{}"));
+            if (hojeKey().equals(f.optString("data"))) {
+                JSONArray ks = f.optJSONArray("ks");
+                if (ks != null) for (int i = 0; i < ks.length(); i++) set.add(ks.getString(i));
+            }
+        } catch (Exception ignored) { }
+        return set;
+    }
+
+    static void marcarFeito(Context c, String chave) {
+        SharedPreferences p = prefs(c);
+        java.util.HashSet<String> set = feitosHoje(c);
+        set.add(chave);
+        JSONArray ks = new JSONArray();
+        for (String k : set) ks.put(k);
+        try {
+            p.edit().putString("feitos", new JSONObject().put("data", hojeKey()).put("ks", ks).toString()).apply();
+        } catch (Exception ignored) { }
+    }
+
+    /** Mostra todos os versos de hoje ainda não respondidos, um embaixo do outro, cada um com seus botões. */
     static void mostrar(final Context c) {
         if (!podeSobrepor(c)) return;
         // Shabat (sexta 15h até sábado à noite): o aviso não aparece
@@ -69,75 +101,105 @@ public final class DecorarNativo {
         int dia = agora.get(Calendar.DAY_OF_WEEK), hora = agora.get(Calendar.HOUR_OF_DAY);
         if ((dia == Calendar.FRIDAY && hora >= 15) || (dia == Calendar.SATURDAY && hora < 20)) return;
         SharedPreferences p = prefs(c);
-        final JSONArray itens;
-        try { itens = new JSONArray(p.getString("pendentes", "[]")); } catch (Exception e) { return; }
-        int pos = p.getInt("pos", 0);
-        if (pos >= itens.length()) { p.edit().putInt("pos", 0).apply(); return; }
+        final JSONArray todos;
+        try { todos = new JSONArray(p.getString("pendentes", "[]")); } catch (Exception e) { return; }
+        final java.util.HashSet<String> feitos = feitosHoje(c);
         final WindowManager wm = (WindowManager) c.getSystemService(Context.WINDOW_SERVICE);
         final View[] v = new View[1];
+        final LinearLayout coluna = new LinearLayout(c);
+        coluna.setOrientation(LinearLayout.VERTICAL);
+        final int[] restantes = {0};
         try {
-            JSONObject item = itens.getJSONObject(pos);
-            final String chave = item.getString("k");
-            boolean claro = !"escuro".equals(item.optString("fg", "claro"));
-            String corTexto = claro ? "#fff8ea" : "#2b2118";
-            String corDestaque = claro ? "#ffe7a8" : "#8a5a1e";
-            LinearLayout raiz = new LinearLayout(c);
-            raiz.setOrientation(LinearLayout.VERTICAL);
-            raiz.setGravity(Gravity.CENTER);
-            int topo = Color.parseColor(item.optString("c1", "#3b2a18"));
-            int base = Color.parseColor(item.optString("c2", "#1a1208"));
-            raiz.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { topo, base }));
-            int pad = dp(c, 24);
-            raiz.setPadding(pad, dp(c, 56), pad, pad);
+            for (int i = 0; i < todos.length(); i++) {
+                JSONObject item = todos.getJSONObject(i);
+                final String chave = item.getString("k");
+                if (feitos.contains(chave)) continue;
+                boolean claro = !"escuro".equals(item.optString("fg", "claro"));
+                String corTexto = claro ? "#fff8ea" : "#2b2118";
+                String corDestaque = claro ? "#ffe7a8" : "#8a5a1e";
+                LinearLayout cartao = new LinearLayout(c);
+                cartao.setOrientation(LinearLayout.VERTICAL);
+                cartao.setGravity(Gravity.CENTER);
+                int topo = Color.parseColor(item.optString("c1", "#3b2a18"));
+                int base = Color.parseColor(item.optString("c2", "#1a1208"));
+                GradientDrawable fundo = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { topo, base });
+                fundo.setCornerRadius(dp(c, 18));
+                cartao.setBackground(fundo);
+                int pad = dp(c, 20);
+                cartao.setPadding(pad, dp(c, 22), pad, pad);
 
-            TextView titulo = texto(c, "🧠 Decorar este verso", 15, corDestaque, true);
-            titulo.setGravity(Gravity.CENTER);
-            raiz.addView(titulo);
+                TextView corpo = texto(c, "“" + item.getString("t") + "”", 19, corTexto, false);
+                corpo.setGravity(Gravity.CENTER);
+                corpo.setTypeface(Typeface.SERIF);
+                cartao.addView(corpo, new LinearLayout.LayoutParams(-1, -2));
 
-            TextView corpo = texto(c, "“" + item.getString("t") + "”", 20, corTexto, false);
-            corpo.setGravity(Gravity.CENTER);
-            corpo.setTypeface(Typeface.SERIF);
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-            lp.topMargin = dp(c, 24); lp.bottomMargin = dp(c, 16);
-            raiz.addView(corpo, lp);
+                TextView ref = texto(c, item.getString("nome"), 15, corDestaque, true);
+                ref.setGravity(Gravity.CENTER);
+                LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+                rlp.topMargin = dp(c, 12); rlp.bottomMargin = dp(c, 14);
+                cartao.addView(ref, rlp);
 
-            TextView ref = texto(c, item.getString("nome"), 16, corDestaque, true);
-            ref.setGravity(Gravity.CENTER);
-            raiz.addView(ref);
+                final LinearLayout[] cartaoRef = {cartao};
+                LinearLayout linha = new LinearLayout(c);
+                linha.setOrientation(LinearLayout.HORIZONTAL);
+                Button sei = botao(c, "✅ Sei de cor", "#8a5a1e", "#ffffff", () -> responder(c, wm, v, coluna, cartaoRef[0], restantes, chave, "sei"));
+                Button ainda = botao(c, "🔁 Ainda não", "#ffffff", "#8a5a1e", () -> responder(c, wm, v, coluna, cartaoRef[0], restantes, chave, "ainda"));
+                LinearLayout.LayoutParams l1 = new LinearLayout.LayoutParams(0, dp(c, 50), 1f); l1.rightMargin = dp(c, 6);
+                LinearLayout.LayoutParams l2 = new LinearLayout.LayoutParams(0, dp(c, 50), 1f); l2.leftMargin = dp(c, 6);
+                sei.setLayoutParams(l1); ainda.setLayoutParams(l2);
+                linha.addView(sei); linha.addView(ainda);
+                cartao.addView(linha, new LinearLayout.LayoutParams(-1, -2));
 
-            LinearLayout botoes = new LinearLayout(c);
-            botoes.setOrientation(LinearLayout.VERTICAL);
-            LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
-            blp.topMargin = dp(c, 32);
-            raiz.addView(botoes, blp);
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, -2);
+                clp.bottomMargin = dp(c, 16);
+                coluna.addView(cartao, clp);
+                restantes[0]++;
+            }
+        } catch (Exception e) { return; }
+        if (restantes[0] == 0) return;
 
-            botoes.addView(botao(c, "✅ Sei de cor", "#8a5a1e", "#ffffff", () -> responder(c, wm, v, itens, chave, "sei")));
-            botoes.addView(botao(c, "🔁 Ainda não", "#ffffff", "#8a5a1e", () -> responder(c, wm, v, itens, chave, "ainda")));
-            botoes.addView(botao(c, "Fechar", "#ffffff", "#5a4a3a", () -> fechar(wm, v)));
+        LinearLayout raiz = new LinearLayout(c);
+        raiz.setOrientation(LinearLayout.VERTICAL);
+        raiz.setBackgroundColor(Color.parseColor("#d9120c06"));
+        int pad = dp(c, 16);
+        raiz.setPadding(pad, dp(c, 40), pad, pad);
+        TextView titulo = texto(c, "🧠 Decorar: versos de hoje", 16, "#ffe7a8", true);
+        titulo.setGravity(Gravity.CENTER);
+        raiz.addView(titulo, new LinearLayout.LayoutParams(-1, -2));
+        ScrollView rolagem = new ScrollView(c);
+        rolagem.addView(coluna);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, 0, 1f);
+        slp.topMargin = dp(c, 12);
+        raiz.addView(rolagem, slp);
+        Button fechar = botao(c, "Fechar", "#ffffff", "#5a4a3a", () -> fechar(wm, v));
+        raiz.addView(fechar, new LinearLayout.LayoutParams(-1, dp(c, 52)));
 
-            WindowManager.LayoutParams wp = new WindowManager.LayoutParams(
-                WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
-                Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
-                android.graphics.PixelFormat.TRANSLUCENT);
-            wp.gravity = Gravity.CENTER;
-            v[0] = raiz;
-            raiz.setAlpha(0f);
+        WindowManager.LayoutParams wp = new WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.O ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY : WindowManager.LayoutParams.TYPE_PHONE,
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            android.graphics.PixelFormat.TRANSLUCENT);
+        wp.gravity = Gravity.TOP;
+        v[0] = raiz;
+        raiz.setAlpha(0f);
+        try {
             wm.addView(raiz, wp);
             raiz.animate().alpha(1f).setDuration(260).start();
-        } catch (Exception ignored) { }
+        } catch (Exception ignored) { v[0] = null; }
     }
 
-    /** Guarda a resposta para o app aplicar quando for aberto, e mostra o próximo verso. */
-    static void responder(Context c, WindowManager wm, View[] v, JSONArray itens, String chave, String acao) {
+    /** Guarda a resposta de um verso, tira o cartão dele e fecha quando não sobrar nenhum. */
+    static void responder(Context c, WindowManager wm, View[] v, LinearLayout coluna, View cartao, int[] restantes, String chave, String acao) {
         SharedPreferences p = prefs(c);
         try {
             JSONArray fila = new JSONArray(p.getString("respostas", "[]"));
             fila.put(new JSONObject().put("k", chave).put("acao", acao));
-            p.edit().putString("respostas", fila.toString()).putInt("pos", p.getInt("pos", 0) + 1).apply();
+            p.edit().putString("respostas", fila.toString()).apply();
         } catch (Exception ignored) { }
-        fechar(wm, v);
-        mostrar(c);
+        marcarFeito(c, chave);
+        coluna.removeView(cartao);
+        restantes[0]--;
+        if (restantes[0] <= 0) fechar(wm, v);
     }
 
     static void fechar(WindowManager wm, View[] v) {
