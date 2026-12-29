@@ -1473,3 +1473,9 @@ body:has(#painel:not([hidden])) :is(#barraCaps, #barraRapidas, #barraLidos) { vi
 #painel .cor-rapida { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
 .sel-links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
 .sel-links .bolinha { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
+
+/* decorar versos */
+.faixa-resumo{display:flex;gap:8px;margin:8px 0 12px}
+.faixa-resumo .resumo-n{flex:1;background:var(--cartao,#fff);border:1px solid var(--borda,#e6dccb);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.faixa-resumo .resumo-n b{font-size:22px}
+.faixa-resumo .resumo-n span{font-size:12px;opacity:.75}

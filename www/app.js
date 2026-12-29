@@ -66,7 +66,9 @@ const padrao = () => ({
     notifPedida: false, musica: { sel: [], selMinhas: [], inst: 'piano', vol: 0.7, repetir: true, aleatorio: false },
     ensinadas: [],
     lembrete: { ativo: true, auto: true, horas: ['08:00', '12:30', '20:00'] },
+    decorar: { por: 2, vezes: 3, revisaoDias: 15 },
     recursos: { musica: true, sermoes: true, lembreteSermao: true, horaSermao: '19:00', leiaJunto: true, menuSegurar: true, trilhas: true, doutrina: true } },
+  decorar: { itens: {}, cursor: null, dia: null },
   pos: { b: 43, c: 1, v: 1 },
 });
 let E = padrao();
@@ -90,6 +92,7 @@ function validarEstado(o) {
   const r = { ...p };
   if (obj(o.lidos)) for (const [k, v] of Object.entries(o.lidos)) if (chaveCap.test(k) && typeof v === 'number') r.lidos[k] = v;
   if (Array.isArray(o.recentes)) r.recentes = o.recentes.filter((x) => obj(x) && Number(x.b) >= 1 && Number(x.b) <= 66).slice(0, 12).map((x) => ({ b: +x.b, c: Math.max(1, +x.c || 1), v: Math.max(1, +x.v || 1), t: Number(x.t) || Date.now() }));
+  if (obj(o.decorar) && obj(o.decorar.itens)) r.decorar = { itens: o.decorar.itens, cursor: obj(o.decorar.cursor) ? o.decorar.cursor : null, dia: obj(o.decorar.dia) ? o.decorar.dia : null };
   if (obj(o.versos)) for (const [k, v] of Object.entries(o.versos)) if (chaveCap.test(k) && Array.isArray(v)) { const vs = [...new Set(v.map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 176))].sort((a, b) => a - b); if (vs.length) r.versos[k] = vs; }
   if (obj(o.tempo)) for (const [k, v] of Object.entries(o.tempo).slice(-800)) if (/^\d{4}-\d{2}-\d{2}$/.test(k) && obj(v)) {
     const n = (x) => Math.min(86400, Math.max(0, Math.round(Number(x) || 0)));
@@ -3982,9 +3985,9 @@ const PASSOS = {
     { prep: TV.aba('marcas'), alvo: '.marca-card', t: 'Uma marcação', x: 'Mostra os versículos, a data e a hora. Toque para abrir, editar ou enviar.' },
   ],
   dia: [
-    { prep: TV.aba('dia', '.verso-dia'), alvo: '.verso-dia', t: '☀️ Verso de hoje', x: 'O versículo do dia, escolhido pelo tema do dia.' },
-    { prep: TV.aba('dia', '.verso-dia'), alvo: '.verso-dia .acoes-marca', t: 'Enviar, ouvir, marcar, ler', x: 'Envie para alguém, ouça em voz alta, guarde no marca-texto ou leia o capítulo inteiro.' },
-    { prep: TV.aba('dia', '.verso-dia'), alvo: '.tema-chip.leve', t: 'Temas', x: 'Os temas que se revezam a cada dia.' },
+    { prep: TV.aba('dia', '.decor-card'), alvo: '.decor-card', t: '🧠 Decorar', x: 'O verso que você está decorando. Toque em Sei de cor, Ainda não ou Já decorei.' },
+    { prep: TV.aba('dia', '.decor-card'), alvo: '.decor-card .acoes-marca', t: 'Os três botões', x: 'Sei de cor avança a repetição. Ainda não volta amanhã. Já decorei pula para a revisão.' },
+    { prep: TV.aba('dia', '.faixa-resumo'), alvo: '.faixa-resumo', t: 'Resumo', x: 'Quantos versos estão decorando, quantos já estão decorados e quantas revisões são hoje.' },
   ],
   progresso: [
     { prep: TV.aba('progresso'), alvo: '.cartao.plano', t: '📅 Plano de leitura', x: 'Monte o seu plano: o que ler e quantos capítulos por dia.' },
@@ -4082,7 +4085,7 @@ const TOURS = [
   { id: 'historias', ic: '📜', nome: 'Histórias', tela: 'historias' },
   { id: 'notas', ic: '✍️', nome: 'Anotações', tela: 'notas' },
   { id: 'rapidas', ic: '🎨', nome: 'Marcações', tela: 'rapidas' },
-  { id: 'dia', ic: '☀️', nome: 'Verso do dia', tela: 'dia' },
+  { id: 'dia', ic: '🧠', nome: 'Decorar versos', tela: 'dia' },
   { id: 'progresso', ic: '📈', nome: 'Progresso e plano', tela: 'progresso' },
   { id: 'papel', ic: '✍️', nome: 'Bíblia de papel', tela: null },
   { id: 'tempo', ic: '⏱', nome: 'Tempo e outros apps', tela: 'tempo' },
@@ -4275,30 +4278,93 @@ function cartaoAjustesTour() {
 let VERSOS_DIA = [];
 function diaDoAno(d = new Date()) { return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 864e5); }
 function versoDoDia(d) { const n = diaDoAno(d), t = VERSOS_DIA[n % VERSOS_DIA.length]; return { tema: t.t, k: t.r[Math.floor(n / VERSOS_DIA.length) % t.r.length] }; }
-async function cartaoVerso(d, grande) {
-  const { tema, k } = versoDoDia(d), x = lerSel(k);
-  const t = (await textoSel(E.config.versao, x.b, x.c, x.vs)).map((y) => y.t).join(' ');
-  const nome = nomeSel(x.b, x.c, x.vs);
-  const quando = ehHoje(d.getTime()) ? 'Verso de hoje' : d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
-  return el('div', { class: 'verso-dia' + (grande ? ' grande' : ''), style: `--cor:${CORES[generoDe(x.b)]}` },
-    el('div', { class: 'entre' }, el('span', { class: 'tema-chip', texto: `✨ ${tema}` }), el('span', { class: 'suave pequeno', texto: quando })),
-    el('blockquote', { class: 'verso-texto', texto: `“${t}”` }),
-    el('div', { class: 'verso-ref', texto: nome }),
-    el('div', { class: 'acoes-marca' },
-      el('button', { class: 'btn pequeno', onclick: () => enviar(nome, `✨ *${tema}*\n\n“${t}”\n*${nome}*\n\n— ${VERSOES[E.config.versao].nome} · Bíblia Estudo`) }, '📤 Enviar'),
-      el('button', { class: 'btn pequeno fantasma', onclick: async () => { pararVoz(); try { lendo = { b: x.b, c: x.c, v: x.vs[0] }; mostrarPlayer(); await falar(`${nome}. ${t}`); } catch { aviso('A voz do celular não está disponível'); } pararVoz(); } }, '🔊 Ouvir'),
-      el('button', { class: 'btn pequeno fantasma', onclick: () => abrirPainel(() => desenharMarcar(k)) }, '🖍️ Marcar'),
-      el('button', { class: 'btn pequeno fantasma', onclick: () => abrir(x.b, x.c, x.vs[0]) }, '📖 Ler capítulo')));
+// ---------- DECORAR VERSOS (substitui o verso do dia) ----------
+const PASSOS_DECORAR = [1, 3, 7, 14, 30]; // dias entre as repetições antes de decorado
+function decEst() { if (!E.decorar || typeof E.decorar !== 'object') E.decorar = { itens: {}, cursor: null, dia: null }; E.decorar.itens ||= {}; return E.decorar; }
+function decCfg() { E.config.decorar = { por: 2, vezes: 3, revisaoDias: 15, ...(E.config.decorar || {}) }; return E.config.decorar; }
+function somaDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return hojeStr(d); }
+async function proximosVersos(n) {
+  const d = decEst(), out = []; let { b, c, v } = d.cursor || { b: 1, c: 1, v: 1 }; let guarda = 0;
+  while (out.length < n && guarda++ < 4000) {
+    const L = livro(b); if (!L) { b = 1; c = 1; v = 1; continue; }
+    if (c > L.caps.length) { b += 1; c = 1; v = 1; if (b > 66) b = 1; continue; }
+    const cap = await capitulo(E.config.versao, b, c), total = cap ? cap.length : 0;
+    if (v > total) { c += 1; v = 1; continue; }
+    const k = `${b}.${c}.${v}`; if (!d.itens[k]) out.push(k);
+    v += 1;
+  }
+  d.cursor = { b, c, v }; return out;
+}
+// lista do dia: primeiro as repetições devidas, depois versos novos até chegar em "por"
+async function listaDoDia() {
+  const d = decEst(), cfg = decCfg(), hoje = hojeStr();
+  if (d.dia && d.dia.data === hoje) return d.dia.ks;
+  const devidos = Object.entries(d.itens).filter(([, x]) => !x.dec && x.prox <= hoje).sort((a, b) => a[1].prox.localeCompare(b[1].prox)).map(([k]) => k).slice(0, cfg.por);
+  const faltam = Math.max(0, cfg.por - devidos.length);
+  const novos = faltam ? await proximosVersos(faltam) : [];
+  for (const k of novos) d.itens[k] = { n: 0, prox: hoje, dec: false, revisoes: 0 };
+  d.dia = { data: hoje, ks: [...devidos, ...novos] }; salvar();
+  return d.dia.ks;
+}
+async function textoDeKey(k) {
+  const x = lerSel(k), t = (await textoSel(E.config.versao, x.b, x.c, x.vs)).map((y) => y.t).join(' ');
+  return { t, nome: nomeSel(x.b, x.c, x.vs), b: x.b, c: x.c, v: x.vs[0] };
+}
+function marcarDecorar(k, acao) {
+  const d = decEst(), it = d.itens[k], hoje = hojeStr(), cfg = decCfg(); if (!it) return;
+  if (acao === 'sei') {
+    it.n += 1;
+    if (it.n >= PASSOS_DECORAR.length) { it.dec = true; it.decEm = hoje; it.prox = somaDias(hoje, cfg.revisaoDias); }
+    else it.prox = somaDias(hoje, PASSOS_DECORAR[it.n]);
+  } else if (acao === 'ainda') { it.prox = somaDias(hoje, 1); }
+  else if (acao === 'ja') { it.dec = true; it.decEm = hoje; it.prox = somaDias(hoje, cfg.revisaoDias); }
+  else if (acao === 'lembrei') { it.revisoes = (it.revisoes || 0) + 1; it.prox = somaDias(hoje, 30); }
+  else if (acao === 'esqueci') { it.dec = false; it.n = 0; it.prox = hoje; }
+  d.dia = null; salvar(); render(window.scrollY);
+}
+function cartaoDecorar(info, k, botoes, extra) {
+  return el('div', { class: 'verso-dia decor-card' },
+    el('div', { class: 'entre' }, el('span', { class: 'tema-chip', texto: '🧠 Decorar' }), extra ? el('span', { class: 'suave pequeno', texto: extra }) : null),
+    el('blockquote', { class: 'verso-texto', texto: `“${info.t}”` }),
+    el('div', { class: 'verso-ref', texto: info.nome }),
+    el('div', { class: 'acoes-marca' }, ...botoes(k)));
 }
 async function telaDia(m) {
-  const hoje = new Date(), ontem = new Date(); ontem.setDate(ontem.getDate() - 1);
-  const [c1, c2] = await Promise.all([cartaoVerso(hoje, true), cartaoVerso(ontem)]);
-  if (aba !== 'dia') return;
-  add(m, el('div', { class: 'cabeca-tela' }, el('div', { class: 'cabeca-icone', texto: '☀️' }), el('div', {}, el('h2', { texto: 'Verso do dia' }),
-    el('div', { class: 'suave', texto: hoje.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' }) }))), c1,
-  el('div', { class: 'secao-titulo', texto: 'Ontem' }), c2,
-  el('div', { class: 'secao-titulo', texto: 'Temas que se revezam a cada dia' }),
-  el('div', { class: 'opcoes' }, ...VERSOS_DIA.map((t) => el('span', { class: 'tema-chip leve', texto: t.t }))));
+  const d = decEst(), cfg = decCfg(), hoje = hojeStr();
+  const ks = await listaDoDia(); if (aba !== 'dia') return;
+  const decorados = Object.values(d.itens).filter((x) => x.dec).length, emDecoracao = Object.values(d.itens).filter((x) => !x.dec).length;
+  const revisaoHoje = Object.entries(d.itens).filter(([, x]) => x.dec && x.prox <= hoje).map(([k]) => k);
+  add(m, el('div', { class: 'cabeca-tela' }, el('div', { class: 'cabeca-icone', texto: '🧠' }), el('div', {}, el('h2', { texto: 'Decorar versos' }),
+    el('div', { class: 'suave', texto: `${cfg.por} verso(s) por vez · ${cfg.vezes} vez(es) por dia` }))));
+  add(m, el('div', { class: 'faixa-resumo' },
+    el('div', { class: 'resumo-n' }, el('b', { texto: String(emDecoracao) }), el('span', { texto: 'decorando' })),
+    el('div', { class: 'resumo-n' }, el('b', { texto: String(decorados) }), el('span', { texto: 'já decorados' })),
+    el('div', { class: 'resumo-n' }, el('b', { texto: String(revisaoHoje.length) }), el('span', { texto: 'revisões hoje' }))));
+  add(m, el('div', { class: 'secao-titulo', texto: 'Para decorar hoje' }));
+  const botoesAtivos = (k) => [
+    el('button', { class: 'btn pequeno', onclick: () => marcarDecorar(k, 'sei') }, '✅ Sei de cor'),
+    el('button', { class: 'btn pequeno fantasma', onclick: () => marcarDecorar(k, 'ainda') }, '🔁 Ainda não'),
+    el('button', { class: 'btn pequeno fantasma', onclick: () => marcarDecorar(k, 'ja') }, '🏁 Já decorei')];
+  for (const k of ks) {
+    const info = await textoDeKey(k); if (aba !== 'dia') return;
+    add(m, cartaoDecorar(info, k, botoesAtivos, d.itens[k] && d.itens[k].n ? `${d.itens[k].n}ª vez` : 'Novo'));
+  }
+  if (!ks.length) add(m, el('p', { class: 'suave', texto: 'Nada para hoje. Volte amanhã.' }));
+  if (revisaoHoje.length) {
+    add(m, el('div', { class: 'secao-titulo', texto: 'Revisão: você já disse que decorou' }));
+    const botoesRev = (k) => [
+      el('button', { class: 'btn pequeno', onclick: () => marcarDecorar(k, 'lembrei') }, '💪 Lembrei'),
+      el('button', { class: 'btn pequeno fantasma', onclick: () => marcarDecorar(k, 'esqueci') }, '😕 Esqueci')];
+    for (const k of revisaoHoje) { const info = await textoDeKey(k); if (aba !== 'dia') return; add(m, cartaoDecorar(info, k, botoesRev, 'Revisão')); }
+  }
+  const lista = (titulo, filtro, dica) => {
+    const itens = Object.entries(d.itens).filter(filtro).sort((a, b) => a[1].prox.localeCompare(b[1].prox));
+    add(m, el('div', { class: 'secao-titulo', texto: `${titulo} (${itens.length})` }));
+    add(m, el('div', { class: 'opcoes' }, ...itens.slice(0, 60).map(([k]) => el('span', { class: 'tema-chip leve', texto: nomeK(k, true) }))));
+    if (dica && !itens.length) add(m, el('p', { class: 'suave pequeno', texto: dica }));
+  };
+  lista('Decorando agora', ([, x]) => !x.dec, 'Os versos aparecem aqui quando você começar a decorar.');
+  lista('Já decorados', ([, x]) => x.dec, 'Quando você marcar um verso como decorado, ele aparece aqui.');
 }
 
 // ---------- LEMBRETE DENTRO DO APP ----------
