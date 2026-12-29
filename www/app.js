@@ -1955,23 +1955,37 @@ function cartaoDecorarAjustes() {
     i.addEventListener('change', () => { const arr = Array.from({ length: c.vezes }, (__, q) => horaDe(q)); arr[j] = i.value; c.horas = arr; refazer(); });
     return i;
   });
+  const dias = diasDoCfg(c);
+  const diasBotoes = el('div', { class: 'opcoes' }, ...DIAS_NOMES.map((nome, i) => el('button', { class: dias.includes(i) ? 'ativa' : '', onclick: () => { const atual = diasDoCfg(c); c.dias = atual.includes(i) ? atual.filter((x) => x !== i) : [...atual, i].sort(); refazer(); } }, nome)));
   const livros = Array.from({ length: 66 }, (_, i) => livro(i + 1));
   const escolherLivros = c.escopo === 'livros' ? el('div', { class: 'opcoes' }, ...livros.map((L, i) => el('button', { class: (c.livros || []).includes(i + 1) ? 'ativa' : '', onclick: () => { const arr = c.livros || []; c.livros = arr.includes(i + 1) ? arr.filter((x) => x !== i + 1) : [...arr, i + 1]; refazer(); } }, L.abrev))) : null;
-  const capSel = el('select', { class: 'campo-sel', 'aria-label': 'Livro' }, ...livros.map((L, i) => el('option', { value: String(i + 1), selected: (c.capB || 1) === i + 1 ? 'selected' : null }, L.nome)));
-  capSel.addEventListener('change', () => { c.capB = +capSel.value; c.capC = 1; refazer(); });
-  const capNum = numero(c.capC || 1, 1, (livro(c.capB || 1) || { caps: [1] }).caps.length, (v) => (c.capC = v));
-  const umCapitulo = c.escopo === 'capitulo' ? el('div', { class: 'ajuste col' }, el('span', { texto: 'Qual capítulo' }), el('div', { class: 'linha-campos' }, capSel, capNum)) : null;
+  const capSel = el('select', { class: 'campo-sel', 'aria-label': 'Livro' }, ...livros.map((L, i) => el('option', { value: String(i + 1) }, L.nome)));
+  capSel.value = String(c.capB || 1);
+  const secaoSel = el('select', { class: 'campo-sel', 'aria-label': 'Seção' }, el('option', { value: '0' }, 'Carregando títulos…'));
+  const capNum = numero(c.capC || 1, 1, (livro(c.capB || 1) || { caps: [1] }).caps.length, (v) => { c.capC = v; c.secaoIdx = 0; });
+  capSel.addEventListener('change', () => { c.capB = +capSel.value; c.capC = 1; c.secaoIdx = 0; refazer(); });
+  if (c.escopo === 'secao' || c.escopo === 'capitulo') {
+    secoesDoCapitulo(c.capB || 1, c.capC || 1).then((heads) => {
+      secaoSel.replaceChildren(...(heads.length ? heads.map((h, i) => el('option', { value: String(i) }, `${h.v}. ${h.nome}`)) : [el('option', { value: '0' }, 'Este capítulo não tem títulos: vale o capítulo inteiro')]));
+      secaoSel.value = String(Math.min(c.secaoIdx || 0, Math.max(0, heads.length - 1)));
+    });
+    secaoSel.addEventListener('change', () => { c.secaoIdx = +secaoSel.value; refazer(); });
+  }
+  const umCapitulo = (c.escopo === 'capitulo' || c.escopo === 'secao') ? el('div', { class: 'ajuste col' }, el('span', { texto: 'Qual livro e capítulo' }), el('div', { class: 'linha-campos' }, capSel, capNum)) : null;
+  const umaSecao = c.escopo === 'secao' ? el('div', { class: 'ajuste col' }, el('span', { texto: 'Qual título ou subtítulo' }), secaoSel) : null;
   const auto = c.revisaoDias === 'auto';
   return el('div', { class: 'cartao', id: 'ajDecorar' }, el('h3', { texto: '🧠 Decorar versos: ajustes' }),
-    el('p', { class: 'suave', texto: 'Tudo aqui é seu: você escolhe quantos versos, quantas vezes, em que horários, de que parte da Bíblia e em que ordem.' }),
+    el('p', { class: 'suave', texto: 'Já vem configurado do jeito padrão. Mude o que quiser: dias, quantidade, horários e de onde vêm os versos.' }),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Dias da semana para decorar' }), diasBotoes),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Quantos versos por vez' }), numero(c.por, 1, 50, (v) => (c.por = v))),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Quantas vezes por dia' }), numero(c.vezes, 1, 12, (v) => (c.vezes = v))),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Horários (um para cada vez)' }), el('div', { class: 'linha-campos' }, ...horas)),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Repetir a cada quantos dias (1 = todo dia)' }), numero(c.diasEntre || 1, 1, 60, (v) => (c.diasEntre = v))),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Ordem dos versos' }), opcoes(c.ordem || 'ordem', [['ordem', 'Em ordem'], ['aleatorio', 'Aleatório']], (v) => (c.ordem = v))),
-    el('div', { class: 'ajuste col' }, el('span', { texto: 'De onde vêm os versos' }), opcoes(c.escopo || 'biblia', [['biblia', 'Toda a Bíblia'], ['livros', 'Livros escolhidos'], ['capitulo', 'Um capítulo']], (v) => (c.escopo = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'De onde vêm os versos' }), opcoes(c.escopo || 'biblia', [['biblia', 'Toda a Bíblia'], ['livros', 'Livros escolhidos'], ['capitulo', 'Um capítulo'], ['secao', 'Um título ou subtítulo']], (v) => { c.escopo = v; c.secaoIdx = 0; })),
     escolherLivros,
     umCapitulo,
+    umaSecao,
     el('div', { class: 'ajuste' }, el('span', { texto: 'Tudo de uma vez (sem limite por dia)' }), troca(!!c.tudo, () => (c.tudo = !c.tudo))),
     el('div', { class: 'ajuste col' }, el('span', { texto: 'Revisão depois de decorado' }), el('div', { class: 'linha-campos' },
       opcoes(auto ? 'auto' : 'dias', [['dias', 'Em dias'], ['auto', 'Automático (7 em 7)']], (v) => (c.revisaoDias = v === 'auto' ? 'auto' : 15)),
@@ -2859,16 +2873,24 @@ function semanaFaixa() {
 function progDecorar(m) {
   const d = decEst(), hoje = hojeStr(), its = Object.entries(d.itens);
   const dec = its.filter(([, x]) => x.dec), em = its.filter(([, x]) => !x.dec), rev = dec.filter(([, x]) => x.prox <= hoje);
-  const chips = (lista) => el('div', { class: 'opcoes' }, ...lista.slice(0, 60).map(([k]) => el('span', { class: 'tema-chip leve', texto: nomeK(k, true) })));
+  const comTempo = dec.map(([k, x]) => ({ k, x, dias: durDecorar(x) })).filter((y) => y.dias !== null).sort((a, b) => a.x.decTs - b.x.decTs);
+  const media = comTempo.length ? comTempo.reduce((s, y) => s + y.dias, 0) / comTempo.length : null;
+  let tendencia = 'Ainda sem dados suficientes (decore alguns versos para ver a tendência).';
+  if (comTempo.length >= 6) {
+    const pri = comTempo.slice(0, 3).reduce((s, y) => s + y.dias, 0) / 3, ult = comTempo.slice(-3).reduce((s, y) => s + y.dias, 0) / 3;
+    tendencia = ult < pri ? `↓ Você está decorando mais rápido: de ${textoDuracao(pri)} para ${textoDuracao(ult)} por verso.` : `↑ Seu tempo por verso subiu: de ${textoDuracao(pri)} para ${textoDuracao(ult)}.`;
+  }
   add(m, el('div', { class: 'faixa-resumo' },
     el('div', { class: 'resumo-n' }, el('b', { texto: String(em.length) }), el('span', { texto: 'decorando' })),
     el('div', { class: 'resumo-n' }, el('b', { texto: String(dec.length) }), el('span', { texto: 'já decorados' })),
-    el('div', { class: 'resumo-n' }, el('b', { texto: String(rev.length) }), el('span', { texto: 'revisões hoje' }))));
-  add(m, el('div', { class: 'cartao' }, el('p', { class: 'suave', texto: 'Para decorar, use a aba Decorar versos. Aqui você acompanha o que já sabe e o que volta para revisão.' }),
-    el('button', { class: 'btn pequeno', onclick: () => irAba('dia') }, 'Ir para Decorar versos')));
-  if (rev.length) add(m, el('div', { class: 'secao-titulo', texto: `Revisões de hoje (${rev.length})` }), chips(rev));
-  add(m, el('div', { class: 'secao-titulo', texto: `Decorando agora (${em.length})` }), em.length ? chips(em) : el('p', { class: 'suave pequeno', texto: 'Nenhum verso em decoração.' }));
-  add(m, el('div', { class: 'secao-titulo', texto: `Já decorados (${dec.length})` }), dec.length ? chips(dec) : el('p', { class: 'suave pequeno', texto: 'Quando você marcar um verso como decorado, ele aparece aqui.' }));
+    el('div', { class: 'resumo-n' }, el('b', { texto: String(rev.length) }), el('span', { texto: 'revisões hoje' })),
+    el('div', { class: 'resumo-n' }, el('b', { texto: media === null ? '—' : textoDuracao(media) }), el('span', { texto: 'tempo médio' }))));
+  add(m, el('div', { class: 'cartao' }, el('h3', { texto: '📈 Tendência' }), el('p', { class: 'suave', texto: tendencia })));
+  if (rev.length) add(m, el('div', { class: 'secao-titulo', texto: `Revisões de hoje (${rev.length})` }), el('div', { class: 'opcoes' }, ...rev.map(([k]) => el('span', { class: 'tema-chip leve', texto: nomeK(k, true) }))));
+  add(m, el('div', { class: 'secao-titulo', texto: `Decorando agora (${em.length})` }), em.length ? el('div', { class: 'opcoes' }, ...em.slice(0, 60).map(([k]) => el('span', { class: 'tema-chip leve', texto: nomeK(k, true) }))) : el('p', { class: 'suave pequeno', texto: 'Nenhum verso em decoração.' }));
+  add(m, el('div', { class: 'secao-titulo', texto: `Já decorados (${dec.length})` }));
+  add(m, el('div', { class: 'lista-decorados' }, ...(comTempo.length ? comTempo.slice().reverse().map((y) => el('div', { class: 'linha-decorado' },
+    el('b', { texto: nomeK(y.k, true) }), el('span', { class: 'suave pequeno', texto: `levou ${textoDuracao(y.dias)}` }))) : [el('p', { class: 'suave pequeno', texto: 'Quando você marcar um verso como decorado, ele aparece aqui com o tempo que levou.' })])));
 }
 let generoAberto = null;
 function gradeGenerosProg() {
@@ -4376,26 +4398,34 @@ function diasRevisao(cfg) { return cfg.revisaoDias === 'auto' ? 7 : (Number(cfg.
 function somaDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return hojeStr(d); }
 // livros, capítulos e versículos que entram no escopo escolhido (em ordem)
 async function chavesDoEscopo(cfg) {
-  const livrosIds = cfg.escopo === 'livros' ? [...(cfg.livros || [])].sort((a, b) => a - b) : cfg.escopo === 'capitulo' ? [cfg.capB || 1] : Array.from({ length: 66 }, (_, i) => i + 1);
+  const livrosIds = cfg.escopo === 'livros' ? [...(cfg.livros || [])].sort((a, b) => a - b) : (cfg.escopo === 'capitulo' || cfg.escopo === 'secao') ? [cfg.capB || 1] : Array.from({ length: 66 }, (_, i) => i + 1);
   const out = [];
   for (const b of livrosIds) {
     const L = livro(b); if (!L) continue;
-    const caps = cfg.escopo === 'capitulo' ? [cfg.capC || 1] : Array.from({ length: L.caps.length }, (_, i) => i + 1);
-    for (const c of caps) { const n = versosNoCap(b, c); for (let v = 1; v <= n; v++) out.push(`${b}.${c}.${v}`); }
+    const caps = (cfg.escopo === 'capitulo' || cfg.escopo === 'secao') ? [cfg.capC || 1] : Array.from({ length: L.caps.length }, (_, i) => i + 1);
+    for (const c of caps) {
+      const n = versosNoCap(b, c); let de = 1, ate = n;
+      if (cfg.escopo === 'secao') {
+        const heads = await secoesDoCapitulo(b, c), i = cfg.secaoIdx || 0;
+        if (heads[i]) { de = heads[i].v; ate = heads[i + 1] ? heads[i + 1].v - 1 : n; }
+      }
+      for (let v = de; v <= ate; v++) out.push(`${b}.${c}.${v}`);
+    }
   }
   return out;
 }
-function assinaturaDec(cfg) { return JSON.stringify([cfg.por, cfg.escopo, cfg.livros, cfg.capB, cfg.capC, cfg.ordem, !!cfg.tudo]); }
+function assinaturaDec(cfg) { return JSON.stringify([cfg.por, cfg.escopo, cfg.livros, cfg.capB, cfg.capC, cfg.secaoIdx, cfg.ordem, !!cfg.tudo, diasDoCfg(cfg)]); }
 // lista do dia: primeiro as repetições devidas, depois versos novos até chegar em "por" (ou tudo, se marcado)
 async function listaDoDia() {
   const d = decEst(), cfg = decCfg(), hoje = hojeStr(), sig = assinaturaDec(cfg);
   if (d.dia && d.dia.data === hoje && d.dia.sig === sig) return d.dia.ks;
+  if (!hojeEDiaDeDecorar(cfg)) { d.dia = { data: hoje, sig, ks: [] }; salvar(); return []; }
   const limite = cfg.tudo ? Infinity : cfg.por;
   const devidos = Object.entries(d.itens).filter(([, x]) => !x.dec && x.prox <= hoje).sort((a, b) => a[1].prox.localeCompare(b[1].prox)).map(([k]) => k).slice(0, limite);
   const faltam = cfg.tudo ? Infinity : Math.max(0, cfg.por - devidos.length);
   const cand = (await chavesDoEscopo(cfg)).filter((k) => !d.itens[k]);
   const novos = (cfg.ordem === 'aleatorio' ? embaralhar(cand) : cand).slice(0, faltam);
-  for (const k of novos) d.itens[k] = { n: 0, prox: hoje, dec: false, revisoes: 0 };
+  for (const k of novos) d.itens[k] = { n: 0, prox: hoje, dec: false, revisoes: 0, ini: Date.now() };
   d.dia = { data: hoje, sig, ks: [...devidos, ...novos] }; salvar();
   return d.dia.ks;
 }
@@ -4407,10 +4437,10 @@ function marcarDecorar(k, acao) {
   const d = decEst(), it = d.itens[k], hoje = hojeStr(), cfg = decCfg(); if (!it) return;
   if (acao === 'sei') {
     it.n += 1;
-    if (it.n >= PASSOS_DECORAR.length) { it.dec = true; it.decEm = hoje; it.prox = somaDias(hoje, diasRevisao(cfg)); }
+    if (it.n >= PASSOS_DECORAR.length) { it.dec = true; it.decEm = hoje; it.decTs = Date.now(); it.prox = somaDias(hoje, diasRevisao(cfg)); }
     else it.prox = somaDias(hoje, PASSOS_DECORAR[it.n]);
   } else if (acao === 'ainda') { it.prox = somaDias(hoje, 1); }
-  else if (acao === 'ja') { it.dec = true; it.decEm = hoje; it.prox = somaDias(hoje, diasRevisao(cfg)); }
+  else if (acao === 'ja') { it.dec = true; it.decEm = hoje; it.decTs = Date.now(); it.prox = somaDias(hoje, diasRevisao(cfg)); }
   else if (acao === 'lembrei') { it.revisoes = (it.revisoes || 0) + 1; it.prox = somaDias(hoje, diasRevisao(cfg)); }
   else if (acao === 'esqueci') { it.dec = false; it.n = 0; it.prox = hoje; }
   d.dia = null; salvar(); render(window.scrollY);
@@ -4421,9 +4451,9 @@ async function sincronizarDecorar() {
   if (!Decorar) return;
   try {
     const cfg = decCfg(), ks = await listaDoDia(), itens = [];
-    for (const k of ks.slice(0, 60)) { const t = await textoDeKey(k), cen = cenarioDe(k); itens.push({ k, t: t.t, nome: t.nome, c1: cen.c[0], c2: cen.c[2], fg: cen.fg }); }
+    for (const k of ks.slice(0, 60)) { const t = await textoDeKey(k), cen = cenarioDe(k), fase = Math.min((decEst().itens[k] || {}).n || 0, 4); itens.push({ k, t: textoComLacunas(t.t, fase, k), tc: t.t, nome: t.nome, c1: cen.c[0], c2: cen.c[2], fg: cen.fg }); }
     const diaCiclo = Math.floor(Date.now() / 86400000);
-    const folga = (cfg.diasEntre || 1) > 1 && diaCiclo % (cfg.diasEntre || 1) !== 0; // repetir a cada X dias
+    const folga = ((cfg.diasEntre || 1) > 1 && diaCiclo % (cfg.diasEntre || 1) !== 0) || !hojeEDiaDeDecorar(cfg); // repetir a cada X dias e só nos dias escolhidos
     const padrao = HORAS_DECORAR[cfg.vezes] || HORAS_DECORAR[3];
     const horas = Array.from({ length: cfg.vezes || 3 }, (_, j) => (cfg.horas && cfg.horas[j]) || padrao[j] || '09:00');
     await Decorar.salvar({ itens, horas: folga ? [] : horas, sobre: !!cfg.sobre });
@@ -4489,6 +4519,32 @@ function cartaoRevisao(info, k) {
       el('button', { class: 'btn pequeno', onclick: () => marcarDecorar(k, 'lembrei') }, '💪 Lembrei'),
       el('button', { class: 'btn pequeno fantasma', onclick: () => marcarDecorar(k, 'esqueci') }, '😕 Esqueci')));
 }
+// seções (títulos e subtítulos) de um capítulo, com o versículo onde começam
+async function secoesDoCapitulo(b, c) {
+  const est = await json(`data/estrutura/${b}.json`), t = est?.t || {};
+  return Object.entries(t).filter(([k]) => +k.split('.')[0] === c)
+    .map(([k, ts]) => ({ v: +k.split('.')[1], nome: ts.map((x) => x[0]).filter(Boolean).join(' · ') || 'Seção' }))
+    .sort((x, y) => x.v - y.v);
+}
+const DIAS_NOMES = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+function diasDoCfg(cfg) { return Array.isArray(cfg.dias) ? cfg.dias : [0, 1, 2, 3, 4, 5, 6]; }
+function hojeEDiaDeDecorar(cfg) { return diasDoCfg(cfg).includes(new Date().getDay()); }
+function hashStr(s) { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+// versão com palavras escondidas: a cada fase, mais palavras somem (fase 0 = verso inteiro)
+function textoComLacunas(t, fase, k) {
+  if (!fase) return t;
+  if (fase >= 4) return '';
+  const pct = [0, 25, 50, 75][fase];
+  return t.split(' ').map((w, i) => (w.length > 2 && hashStr(`${k}#${i}`) % 100 < pct ? '____' : w)).join(' ');
+}
+function durDecorar(it) {
+  if (!it || !it.ini || !it.decTs) return null;
+  return Math.max(0, it.decTs - it.ini) / 864e5; // em dias
+}
+function textoDuracao(dias) {
+  if (dias === null) return '';
+  return dias < 1 ? 'menos de 1 dia' : `${Math.round(dias)} dia${Math.round(dias) > 1 ? 's' : ''}`;
+}
 // cenários dos versos (fundo + desenho simples)
 const CENARIOS = [
   { nome: 'Amanhecer', c: ['#ff9a8b', '#ffd194', '#7f5a83'], fg: 'claro', svg: '<svg viewBox="0 0 300 160" preserveAspectRatio="none"><circle cx="150" cy="120" r="50" fill="#ffe59a" opacity=".9"/><path d="M0 160 L0 110 Q70 70 140 110 T300 100 L300 160Z" fill="#7a4e7c" opacity=".7"/></svg>' },
@@ -4502,12 +4558,15 @@ function cenarioDe(k) { let h = 0; for (const ch of String(k)) h = (h * 31 + ch.
 function embaralhar(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function cartaoDecorar(info, k, botoes, extra) {
   const cen = cenarioDe(k), arte = document.createElement('div'); arte.className = 'cena-arte'; arte.innerHTML = cen.svg;
+  const it = decEst().itens[k] || {}, fase = Math.min(it.n || 0, 4);
+  const corpo = el('blockquote', { class: 'verso-texto', texto: fase >= 4 ? 'Diga o verso de cor' : `“${textoComLacunas(info.t, fase, k)}”` });
+  const ver = el('button', { class: 'btn pequeno fantasma', onclick: () => { corpo.textContent = `“${info.t}”`; ver.hidden = true; } }, '👁️ Ver o verso');
   return el('div', { class: 'verso-dia decor-card cena-card ' + (cen.fg === 'claro' ? 'cena-claro' : 'cena-escuro'), style: `background:linear-gradient(165deg, ${cen.c[0]}, ${cen.c[1]} 60%, ${cen.c[2]})` },
     arte,
     el('div', { class: 'entre' }, el('span', { class: 'tema-chip', texto: '🧠 Decorar' }), extra ? el('span', { class: 'suave pequeno', texto: extra }) : null),
-    el('blockquote', { class: 'verso-texto', texto: `“${info.t}”` }),
+    corpo,
     el('div', { class: 'verso-ref', texto: info.nome }),
-    el('div', { class: 'acoes-marca' }, ...botoes(k)));
+    el('div', { class: 'acoes-marca' }, ...botoes(k), fase > 0 ? ver : null));
 }
 let decSecao = 'hoje';
 // teste do aviso agora (mostra o verso por cima de outros apps)
