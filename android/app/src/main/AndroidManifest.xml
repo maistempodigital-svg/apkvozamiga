@@ -30,6 +30,14 @@
         <receiver android:name=".AlertaTempoReceiver" android:exported="false" />
         <receiver android:name=".YoutubeReceiver" android:exported="false" />
         <receiver android:name=".LembreteReceiver" android:exported="false" />
+        <!-- aviso "Decorar versos" nos horários marcados e depois de reiniciar o celular -->
+        <receiver android:name=".DecorarReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="com.agkvendas.biblia.DECORAR_ALARME" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <receiver android:name=".WidgetBiblia" android:exported="true" android:label="Bíblia Estudo">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_biblia_info" />
@@ -61,6 +69,8 @@
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- "Exibir sobre outros apps": o usuário liga nas configurações do Android -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <!-- para mostrar o nome dos apps (Instagram, YouTube...) no relatório -->
     <queries>

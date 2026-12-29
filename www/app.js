@@ -1931,6 +1931,19 @@ function usarMarcacaoNoSermao(mc) {
 }
 
 // ---------- FUNÇÕES DO APP (ligar e desligar, separadas por assunto) ----------
+function cartaoDecorarAjustes() {
+  const c = decCfg();
+  const troca = (on, fn) => el('button', { class: 'troca' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', onclick: () => { fn(); salvar(); sincronizarDecorar(); render(window.scrollY); } });
+  const escolhasDec = (atual, opcoes, fn) => el('div', { class: 'opcoes' }, ...opcoes.map(([v, nome]) => el('button', { class: atual === v ? 'ativa' : '', onclick: () => { fn(v); salvar(); sincronizarDecorar(); render(window.scrollY); } }, nome)));
+  return el('div', { class: 'cartao', id: 'ajDecorar' }, el('h3', { texto: '🧠 Decorar versos' }),
+    el('p', { class: 'suave', texto: 'Os versos aparecem para você decorar. O padrão já vem pronto: todo dia, 3 vezes por dia, 2 versos por vez.' }),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Quantos versos por vez' }), escolhasDec(c.por, [[2, '2'], [3, '3'], [4, '4'], [10, '10']], (v) => (c.por = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Vezes por dia' }), escolhasDec(c.vezes, [[1, '1'], [2, '2'], [3, '3'], [4, '4'], [6, '6']], (v) => (c.vezes = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Com que frequência' }), escolhasDec(c.diasEntre || 1, [[1, 'Todo dia'], [2, 'A cada 2 dias']], (v) => (c.diasEntre = v))),
+    el('div', { class: 'ajuste col' }, el('span', { texto: 'Revisão depois de decorado' }), escolhasDec(c.revisaoDias, [[15, '15 dias'], [30, '30 dias'], [60, '60 dias'], ['auto', 'Automático (de 7 em 7 dias)']], (v) => (c.revisaoDias = v))),
+    el('div', { class: 'ajuste' }, el('span', { texto: 'Aviso por cima de outros apps' }), troca(!!c.sobre, () => { c.sobre = !c.sobre; if (c.sobre) pedirSobreDecorar(); })),
+    el('p', { class: 'suave pequeno', texto: 'Esse aviso precisa da permissão "Exibir sobre outros apps" no celular: Configurações → Apps → Bíblia Estudo. Sem ela, o aviso aparece só com a tela bloqueada e ao desbloquear. Sem som e sem vibração.' }));
+}
 function cartaoFuncoes() {
   const R = E.config.recursos, cfg = E.config;
   const linha = (titulo, desc, on, fn) => el('div', { class: 'ajuste funcao' }, el('span', {}, el('b', { texto: titulo }), el('small', { class: 'suave bloco-txt', texto: desc })),
@@ -2363,6 +2376,7 @@ function levarPassagemAoSermao(p) {
 
 // ---------- LEMBRETES FORTES (notificação grande, botões, número na bolinha, widget) ----------
 const Lembrete = registerPlugin('Lembrete');
+const Decorar = nativo ? registerPlugin('Decorar') : null; // aviso por cima de outros apps
 async function enviarEstadoLembrete() {
   if (!nativo) return;
   try {
@@ -4265,7 +4279,7 @@ function telaTour(m) {
 }
 function cartaoAjustesTour() {
   const cfg = E.config.tour;
-  const troca = (on, fn) => el('button', { class: 'troca' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', onclick: () => { fn(); salvar(); render(window.scrollY); } });
+  const troca = (on, fn) => el('button', { class: 'troca' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', onclick: () => { fn(); salvar(); sincronizarDecorar(); render(window.scrollY); } });
   return el('div', { class: 'cartao' }, el('h3', { texto: '🎓 Tour' }),
     el('div', { class: 'ajuste' }, el('span', { texto: 'Falar o tour em voz alta' }), troca(cfg.voz, () => { cfg.voz = !cfg.voz; if (!cfg.voz) pararFalaTour(); })),
     el('div', { class: 'ajuste' }, el('span', { texto: 'Mostrar o tour na primeira vez de cada tela' }), troca(cfg.auto, () => { cfg.auto = !cfg.auto; })),
@@ -4282,6 +4296,7 @@ function versoDoDia(d) { const n = diaDoAno(d), t = VERSOS_DIA[n % VERSOS_DIA.le
 const PASSOS_DECORAR = [1, 3, 7, 14, 30]; // dias entre as repetições antes de decorado
 function decEst() { if (!E.decorar || typeof E.decorar !== 'object') E.decorar = { itens: {}, cursor: null, dia: null }; E.decorar.itens ||= {}; return E.decorar; }
 function decCfg() { E.config.decorar = { por: 2, vezes: 3, revisaoDias: 15, ...(E.config.decorar || {}) }; return E.config.decorar; }
+function diasRevisao(cfg) { return cfg.revisaoDias === 'auto' ? 7 : (Number(cfg.revisaoDias) || 15); }
 function somaDias(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return hojeStr(d); }
 async function proximosVersos(n) {
   const d = decEst(), out = []; let { b, c, v } = d.cursor || { b: 1, c: 1, v: 1 }; let guarda = 0;
@@ -4314,13 +4329,38 @@ function marcarDecorar(k, acao) {
   const d = decEst(), it = d.itens[k], hoje = hojeStr(), cfg = decCfg(); if (!it) return;
   if (acao === 'sei') {
     it.n += 1;
-    if (it.n >= PASSOS_DECORAR.length) { it.dec = true; it.decEm = hoje; it.prox = somaDias(hoje, cfg.revisaoDias); }
+    if (it.n >= PASSOS_DECORAR.length) { it.dec = true; it.decEm = hoje; it.prox = somaDias(hoje, diasRevisao(cfg)); }
     else it.prox = somaDias(hoje, PASSOS_DECORAR[it.n]);
   } else if (acao === 'ainda') { it.prox = somaDias(hoje, 1); }
-  else if (acao === 'ja') { it.dec = true; it.decEm = hoje; it.prox = somaDias(hoje, cfg.revisaoDias); }
+  else if (acao === 'ja') { it.dec = true; it.decEm = hoje; it.prox = somaDias(hoje, diasRevisao(cfg)); }
   else if (acao === 'lembrei') { it.revisoes = (it.revisoes || 0) + 1; it.prox = somaDias(hoje, 30); }
   else if (acao === 'esqueci') { it.dec = false; it.n = 0; it.prox = hoje; }
   d.dia = null; salvar(); render(window.scrollY);
+}
+const HORAS_DECORAR = { 1: ['09:00'], 2: ['09:00', '19:00'], 3: ['08:00', '13:00', '19:00'], 4: ['08:00', '12:00', '16:00', '20:00'], 6: ['08:00', '10:00', '12:00', '14:00', '16:00', '20:00'] };
+// manda os versos do dia, os horários e a opção "sobre outros apps" para a parte nativa
+async function sincronizarDecorar() {
+  if (!Decorar) return;
+  try {
+    const cfg = decCfg(), ks = await listaDoDia(), itens = [];
+    for (const k of ks) { const t = await textoDeKey(k); itens.push({ k, t: t.t, nome: t.nome }); }
+    const diaPar = Math.floor(Date.now() / 86400000) % 2 === 0;
+    const folga = cfg.diasEntre === 2 && !diaPar; // "a cada 2 dias": dias de folga sem aviso
+    await Decorar.salvar({ itens, horas: folga ? [] : (HORAS_DECORAR[cfg.vezes] || HORAS_DECORAR[3]), sobre: !!cfg.sobre });
+  } catch { /* sem aviso nativo: segue normal */ }
+}
+// aplica as respostas dadas no aviso (Sei de cor / Ainda não)
+async function aplicarRespostasDecorar() {
+  if (!Decorar) return;
+  try {
+    const r = await Decorar.pegarRespostas();
+    for (const x of (r.respostas || [])) { if (x.acao === 'sei' || x.acao === 'ainda') marcarDecorar(x.k, x.acao); }
+  } catch { /* */ }
+}
+// ao ligar "por cima de outros apps", pede a permissão do Android
+async function pedirSobreDecorar() {
+  if (!Decorar) return;
+  try { const r = await Decorar.permissao(); if (!r.sobre) await Decorar.pedirPermissao(); } catch { /* */ }
 }
 function cartaoDecorar(info, k, botoes, extra) {
   return el('div', { class: 'verso-dia decor-card' },
@@ -4330,6 +4370,7 @@ function cartaoDecorar(info, k, botoes, extra) {
     el('div', { class: 'acoes-marca' }, ...botoes(k)));
 }
 async function telaDia(m) {
+  aplicarRespostasDecorar(); sincronizarDecorar();
   const d = decEst(), cfg = decCfg(), hoje = hojeStr();
   const ks = await listaDoDia(); if (aba !== 'dia') return;
   const decorados = Object.values(d.itens).filter((x) => x.dec).length, emDecoracao = Object.values(d.itens).filter((x) => !x.dec).length;
@@ -4401,8 +4442,9 @@ function telaAjustes(m) {
   });
   const letra = el('input', { type: 'range', min: 15, max: 28, value: cfg.letra, style: 'width:140px' });
   letra.addEventListener('input', () => { cfg.letra = +letra.value; aplicarVisual(); salvar(); });
-  add(m, el('div', { class: 'indice-ajustes' }, ...[['🧩 Funções', '#ajFuncoes'], ['📖 Leitura', '#ajLer'], ['🔔 Lembretes', '#ajLemb'], ['💾 Backup', '#ajBackup']].map(([n, sel]) => el('button', { class: 'chip-mus', onclick: () => $(sel)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, n))),
+  add(m, el('div', { class: 'indice-ajustes' }, ...[['🧩 Funções', '#ajFuncoes'], ['🧠 Decorar', '#ajDecorar'], ['📖 Leitura', '#ajLer'], ['🔔 Lembretes', '#ajLemb'], ['💾 Backup', '#ajBackup']].map(([n, sel]) => el('button', { class: 'chip-mus', onclick: () => $(sel)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, n))),
     cartaoFuncoes(),
+    cartaoDecorarAjustes(),
     el('div', { class: 'cartao', id: 'ajLer' }, el('h3', { texto: 'Como você quer ler' }),
       el('div', { class: 'ajuste col' }, el('span', { texto: 'Estilo do texto' }), escolhas(cfg.estilo, [['secoes', 'Por seções (caixas)'], ['paragrafos', 'Parágrafos'], ['linhas', 'Um verso por linha'], ['corrido', 'Texto corrido']], (v) => (cfg.estilo = v))),
       el('div', { class: 'ajuste col' }, el('span', { texto: 'Espaçamento' }), escolhas(cfg.espaco, [['normal', 'Normal'], ['amplo', 'Amplo (mais fácil)']], (v) => (cfg.espaco = v))),
@@ -4561,7 +4603,7 @@ async function iniciar() {
     if (selec) { limparSelecao(); history.pushState({ nav: pilha.length }, ''); return; }
     restaurarNav();
   });
-  history.replaceState({ nav: 0 }, ''); irAba('inicio', { semPilha: true }); atualizarVoltar(); iniciarCronometro(); iniciarUso(); iniciarVoltarENotificacoes(); aplicarSubir(E.config.barraSubir || 0);
+  history.replaceState({ nav: 0 }, ''); irAba('inicio', { semPilha: true }); atualizarVoltar(); iniciarCronometro(); iniciarUso(); iniciarVoltarENotificacoes(); aplicarRespostasDecorar(); sincronizarDecorar(); aplicarSubir(E.config.barraSubir || 0);
   if (!E.config.notifPedida) { E.config.notifPedida = true; salvar(); setTimeout(() => agendarLembrete(false), 2500); }
   else if (E.config.lembrete.ativo) agendarLembrete(true);
   if (!E.config.tour.inicial) setTimeout(() => { if (!tourAtivo) comecarTourGeral(); }, 1400);
