@@ -1479,3 +1479,14 @@ body:has(#painel:not([hidden])) :is(#barraCaps, #barraRapidas, #barraLidos) { vi
 .faixa-resumo .resumo-n{flex:1;background:var(--cartao,#fff);border:1px solid var(--borda,#e6dccb);border-radius:14px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .faixa-resumo .resumo-n b{font-size:22px}
 .faixa-resumo .resumo-n span{font-size:12px;opacity:.75}
+
+/* Decorar / progresso: abas, testes e semana */
+[hidden] { display: none !important; }
+.segmentos { display: flex; gap: 8px; margin: 6px 0 12px; }
+.segmentos button { flex: 1; padding: 10px 6px; border-radius: 14px; border: 1.5px solid var(--linha); background: transparent; color: inherit; font-weight: 600; }
+.segmentos button.ativa { background: var(--ouro); color: #2b1d08; border-color: var(--ouro); }
+.semana-faixa { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.dia-sem { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 2px; border-radius: 12px; border: 1px solid var(--linha); background: transparent; color: inherit; }
+.dia-sem.on { background: color-mix(in srgb, var(--ouro) 22%, transparent); border-color: var(--ouro); }
+.dia-sem b { font-size: 16px; }
+.dia-sem small { opacity: .7; }

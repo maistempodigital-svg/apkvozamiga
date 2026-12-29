@@ -210,7 +210,7 @@ public class LembreteReceiver extends BroadcastReceiver {
         String lerDest = s.optString("lerDestino", "");
         b.addAction(0, "📖 Ler agora", abrirApp(ctx, 7842, lerDest.isEmpty() ? "ler" : lerDest));
         String versoDest = s.optString("versoDestino", "");
-        if (!versoDest.isEmpty()) b.addAction(0, "📜 Verso do dia", abrirApp(ctx, 7843, versoDest));
+        if (!versoDest.isEmpty()) b.addAction(0, "🧠 Verso para decorar", abrirApp(ctx, 7843, versoDest));
         b.addAction(0, "⏰ Daqui 30 min", pendente(ctx, ADIAR, 7844, i));
         if (plano && !s.optString("capB", "").isEmpty()) b.addAction(0, "✅ Já li", pendente(ctx, LIDO, 7845, i));
         try { NotificationManagerCompat.from(ctx).notify(NOTIF, b.build()); } catch (SecurityException ignored) { }

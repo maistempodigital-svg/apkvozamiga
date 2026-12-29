@@ -71,6 +71,8 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- "Exibir sobre outros apps": o usuário liga nas configurações do Android -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- papel de parede com o verso que está decorando -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
 
     <!-- para mostrar o nome dos apps (Instagram, YouTube...) no relatório -->
     <queries>

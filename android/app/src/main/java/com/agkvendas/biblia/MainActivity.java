@@ -12,6 +12,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(OuvidoPlugin.class);
         registerPlugin(LembretePlugin.class);
         registerPlugin(DecorarPlugin.class);
+        registerPlugin(PapelPlugin.class);
         super.onCreate(savedInstanceState);
         guardarDestino(getIntent());
         apagarRestosDaIa();
