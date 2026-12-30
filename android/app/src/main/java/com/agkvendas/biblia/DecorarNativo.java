@@ -123,12 +123,14 @@ public final class DecorarNativo {
         final LinearLayout coluna = new LinearLayout(c);
         coluna.setOrientation(LinearLayout.VERTICAL);
         final int[] restantes = {0};
+        final int[] fundo = {0, 0}; // cores do cenário do primeiro verso: viram o fundo inteiro da tela
         try {
             int ordem = 0;
             for (int i = 0; i < todos.length(); i++) {
                 JSONObject item = todos.getJSONObject(i);
                 final String chave = item.getString("k");
                 if (feitos.contains(chave)) continue;
+                if (fundo[0] == 0) { fundo[0] = Color.parseColor(item.optString("c1", "#3b2a18")); fundo[1] = Color.parseColor(item.optString("c2", "#1a1208")); }
                 final FrameLayout cartao = new FrameLayout(c);
                 final float raio = dp(c, 18);
                 cartao.setOutlineProvider(new ViewOutlineProvider() {
@@ -192,7 +194,9 @@ public final class DecorarNativo {
 
         LinearLayout raiz = new LinearLayout(c);
         raiz.setOrientation(LinearLayout.VERTICAL);
-        raiz.setBackgroundColor(Color.parseColor("#8c000000"));
+        // fundo opaco com o cenário: a tela do celular não aparece atrás dos versos
+        raiz.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+            new int[] { fundo[0] != 0 ? fundo[0] : Color.parseColor("#3b2a18"), fundo[1] != 0 ? fundo[1] : Color.parseColor("#1a1208") }));
         int pad = dp(c, 12);
         raiz.setPadding(pad, dp(c, 36), pad, pad);
         ScrollView rolagem = new ScrollView(c);
